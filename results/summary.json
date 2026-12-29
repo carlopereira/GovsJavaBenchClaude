@@ -1,0 +1,124 @@
+{
+ "scales": {
+  "100000": {
+   "java_approved": [
+    [
+     10000,
+     true
+    ],
+    [
+     25000,
+     true
+    ],
+    [
+     40000,
+     true
+    ],
+    [
+     55000,
+     true
+    ],
+    [
+     70000,
+     true
+    ],
+    [
+     90000,
+     false
+    ]
+   ],
+   "go_approved": [
+    [
+     10000,
+     true
+    ],
+    [
+     25000,
+     true
+    ],
+    [
+     40000,
+     true
+    ],
+    [
+     55000,
+     true
+    ],
+    [
+     70000,
+     true
+    ],
+    [
+     90000,
+     false
+    ]
+   ],
+   "common_rate": 70000
+  },
+  "1000000": {
+   "java_approved": [
+    [
+     10000,
+     true
+    ],
+    [
+     25000,
+     true
+    ],
+    [
+     40000,
+     true
+    ],
+    [
+     55000,
+     true
+    ],
+    [
+     70000,
+     false
+    ],
+    [
+     90000,
+     false
+    ]
+   ],
+   "go_approved": [
+    [
+     10000,
+     true
+    ],
+    [
+     25000,
+     true
+    ],
+    [
+     40000,
+     true
+    ],
+    [
+     55000,
+     true
+    ],
+    [
+     70000,
+     false
+    ],
+    [
+     90000,
+     false
+    ]
+   ],
+   "common_rate": 55000
+  }
+ },
+ "confirmation": {
+  "rate": 55000,
+  "order": [
+   "java",
+   "go",
+   "go",
+   "java"
+  ],
+  "superseded": "results/confirm_40000_superseded (triagem feita antes da refeitura do par 3)"
+ }
+}

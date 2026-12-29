@@ -1,0 +1,37 @@
+{
+ "region": "sa-east-1 (South America, São Paulo)",
+ "currency": "USD",
+ "collected_at": "2026-12-29",
+ "sources": {
+  "fargate": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonECS/current/sa-east-1/index.json (publicationDate 2026-12-10T17:55:00Z)",
+  "rds": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/current/sa-east-1/index.json (publicationDate 2026-12-18T17:57:24Z)"
+ },
+ "fargate_arm64": {
+  "vcpu_hour": 0.0557, "gb_hour": 0.00612,
+  "sku_vcpu": "2UEYQ47XUEYYFHF4 SAE1-Fargate-ARM-vCPU-Hours:perCPU", "sku_gb": "AEFDYQZUX9UPNTBJ SAE1-Fargate-ARM-GB-Hours",
+  "task_sizes": [
+   {"vcpu": 0.25, "gb": [0.5, 1, 2]},
+   {"vcpu": 0.5, "gb": [1, 2, 3, 4]},
+   {"vcpu": 1, "gb": [2, 3, 4, 5, 6, 7, 8]},
+   {"vcpu": 2, "gb": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]},
+   {"vcpu": 4, "gb": [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]},
+   {"vcpu": 8, "gb": [16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60]},
+   {"vcpu": 16, "gb": [32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120]}
+  ],
+  "task_sizes_source": "Valid Fargate CPU/memory combinations (Linux); ARM64 requires at least 0.25 vCPU"
+ },
+ "rds_postgresql_single_az": {
+  "usagetype": "SAE1-InstanceUsage:db.m7g.*",
+  "classes": [
+   {"class": "db.m7g.large", "vcpu": 2, "gib": 8, "hour": 0.221},
+   {"class": "db.m7g.xlarge", "vcpu": 4, "gib": 16, "hour": 0.442},
+   {"class": "db.m7g.2xlarge", "vcpu": 8, "gib": 32, "hour": 0.884},
+   {"class": "db.m7g.4xlarge", "vcpu": 16, "gib": 64, "hour": 1.768},
+   {"class": "db.m7g.8xlarge", "vcpu": 32, "gib": 128, "hour": 3.536},
+   {"class": "db.m7g.12xlarge", "vcpu": 48, "gib": 192, "hour": 5.304},
+   {"class": "db.m7g.16xlarge", "vcpu": 64, "gib": 256, "hour": 7.072}
+  ],
+  "gp3_gb_month": 0.219, "gp3_sku": "SAE1-RDS:GP3-Storage", "storage_gb": 100,
+  "hours_per_month": 730
+ }
+}

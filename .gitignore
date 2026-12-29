@@ -1,0 +1,7 @@
+# Cluster PostgreSQL descartável (1,6 GB) e toolchain baixada (JDK, driver, binários): reproduzíveis pelo README
+pgdata/
+toolchain/
+*.class
+.DS_Store
+# Apps Script: arquivo gerado por orchestrator/publish.mjs
+appsscript/index.html.html

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java × Go com PostgreSQL | Benchmark de ERP e banking</title>
+<style>
+:root{color-scheme:light;--surface:#fff;--plane:#f9f9f9;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--border:rgba(11,11,11,.1);
+ --java:#257de0;--go:#f47230;--good:#0aac23;--crit:#dc3c3d;--warn:#fbb315;--goodtext:#006c10;--seq:#84b9f3}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--surface:#191919;--plane:#0b0b0b;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--border:rgba(255,255,255,.1);--java:#338ced;--go:#e76624;--goodtext:#53c556}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--plane);color:var(--ink);line-height:1.45;font-size:15px}
+header{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--border);padding:10px 24px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+header h1{font-size:17px;margin:0 auto 0 0;font-weight:650}
+header label{font-size:13px;color:var(--ink2);display:flex;gap:6px;align-items:center}
+header input,header select{font:inherit;padding:4px 8px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:18px 24px 80px}
+section{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin:18px 0}
+h2{font-size:20px;margin:0 0 6px;font-weight:650}
+h3{font-size:15px;margin:18px 0 6px;font-weight:650}
+.lead{color:var(--ink2);margin:0 0 12px}
+.explain{background:var(--plane);border-left:3px solid var(--axis);padding:8px 12px;margin:10px 0 14px;font-size:13.5px;color:var(--ink2)}
+.explain b{color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.tile{border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--surface)}
+.tile .l{font-size:12.5px;color:var(--ink2)}
+.tile .v{font-size:30px;font-weight:650;line-height:1.15;margin:4px 0}
+.tile .d{font-size:12.5px;color:var(--ink2)}
+.tile .d b{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:18px}
+.row>div{flex:1 1 440px;min-width:0}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--ink2);margin:4px 0 8px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--ink2);align-items:center;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+svg{width:100%;height:auto;display:block;font-family:inherit}
+svg text{fill:var(--ink2);font-size:12px}
+svg text.val{fill:var(--ink);font-variant-numeric:tabular-nums}
+svg text.cat{fill:var(--ink);font-size:12.5px}
+svg .grid{stroke:var(--grid);stroke-width:1}
+svg .axis{stroke:var(--axis);stroke-width:1}
+svg .ref{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:6 4}
+svg .bar{rx:0}
+svg .dot{stroke:var(--surface);stroke-width:2}
+svg .hit{fill:transparent;cursor:pointer}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:5px 8px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}
+th{color:var(--ink2);font-weight:600;text-align:right}
+th:first-child,td:first-child{text-align:left}
+.tbl{overflow:auto;max-width:100%}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--border)}
+.ok{color:var(--goodtext)}.ok::before{content:"✓"}
+.bad{color:var(--crit)}.bad::before{content:"✗"}
+.na{color:var(--ink2)}.na::before{content:"–"}
+.pill-java{background:var(--java);color:#fff;border:0}.pill-go{background:var(--go);color:#fff;border:0}
+button.tb{font:inherit;font-size:12px;padding:3px 10px;border:1px solid var(--axis);background:var(--surface);color:var(--ink);border-radius:6px;cursor:pointer}
+button.tb:hover{background:var(--plane)}
+.tooltip{position:fixed;pointer-events:none;background:var(--ink);color:var(--surface);padding:6px 9px;border-radius:6px;font-size:12px;z-index:10;display:none;max-width:320px;white-space:pre-line}
+.hidden{display:none}
+ol.q li{margin:8px 0}
+pre{background:var(--plane);padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;white-space:pre-wrap}
+.small{font-size:12.5px;color:var(--ink2)}
+.warnbox{border:1px solid var(--warn);border-radius:8px;padding:8px 12px;background:var(--plane);font-size:13.5px;margin:10px 0}
+.muted{color:var(--ink2)}
+.verdicts .tile{border-width:2px}
+.verdicts .tile .v{font-size:22px}
+.verdicts .tile .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--ink2);margin-bottom:2px}
+.headline{font-size:17px;font-weight:600;margin:14px 0 6px;line-height:1.4}
+h2.divider{margin:36px 0 4px;padding-top:18px;border-top:2px solid var(--axis)}
+.num{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header>
+ <h1>Java (pgJDBC) × Go (pgx) sobre PostgreSQL 17 | ERP e banking</h1>
+ <label>Escala <select id="scale"></select></label>
+ <label>Limite de p99 (ms) <input id="p99" type="number" min="1" step="1" value="100" style="width:80px"></label>
+ <label>Fator CPU local→vCPU <input id="factor" type="number" min="0.1" step="0.1" value="1" style="width:70px"></label>
+ <label>Ocupação alvo <input id="occ" type="number" min="0.1" max="1" step="0.05" value="0.7" style="width:70px"></label>
+ <button class="tb" id="dlJson">Baixar evidências (JSON)</button>
+ <button class="tb" id="dlCsv">Baixar fases (CSV)</button>
+</header>
+<div class="tooltip" id="tip"></div>
+<main>
+<section id="s-conclusao">
+ <h2>Conclusão</h2>
+ <p class="lead" id="lead"></p>
+ <div class="kpis verdicts" id="verdicts"></div>
+ <p class="headline" id="headline"></p>
+ <h3>Números-chave</h3>
+ <div class="kpis" id="kpis"></div>
+ <div class="explain"><b>Como ler.</b> Cada número é a mediana das quatro execuções da escala selecionada (ou o pior caso, quando indicado). "Aprovado" significa p99 abaixo do limite editável no topo, vazão concluída de pelo menos 99% da oferta e nenhuma falha nas quatro execuções daquela linguagem. Todos os valores saem do JSON exportável; nada foi simulado. As seções seguintes detalham, operação por operação, as medições que sustentam esta conclusão.</div>
+ <h3>Análise conclusiva</h3>
+ <div id="analise"></div>
+</section>
+<section id="s-custo">
+ <h2>Comparação de custo: projeção na AWS (São Paulo, sa-east-1)</h2>
+ <p class="lead" id="custo-lead"></p>
+ <div id="custo-body"></div>
+ <div class="explain"><b>Como ler.</b> É uma projeção, não uma fatura. CPU necessária = mediana dos segundos de CPU por operação × pico × fator ÷ ocupação. Memória = maior RSS ÷ ocupação. Escolhe-se a menor combinação de tarefa Fargate ARM64 que atende às duas; o RDS usa a classe db.m7g dimensionada pela maior CPU mediana de banco entre as duas pilhas, igual para ambas. A diferença percentual usa Java como base: (C(Go)/C(Java) − 1) × 100. Taxas reprovadas por qualquer pilha não recebem custo. Ajuste o fator de conversão de CPU e a ocupação no topo para ver a sensibilidade.</div>
+</section>
+<h2 class="divider" id="detalhe">Detalhamento dos benchmarks que sustentam a conclusão</h2>
+<p class="lead">Ordem de leitura: importação em massa, operações de negócio em malha fechada, escalada de concorrência, malha aberta com chegadas programadas, recursos consumidos e a confirmação de 30 s em 1 milhão.</p>
+<section id="s-import">
+ <h2>Importação em massa (COPY texto)</h2>
+ <p class="lead">Uma conexão, uma transação, grupos de 256 linhas, geração + envio + commit dentro do tempo. ANALYZE e checkpoint fora do tempo.</p>
+ <div class="row"><div><figure><figcaption><span>Tempo total de importação, em segundos (barra = mediana, pontos = cada par)</span><button class="tb" data-table="t-import">Tabela</button></figcaption><div id="c-import"></div><div id="t-import" class="tbl hidden"></div></figure></div>
+ <div><figure><figcaption><span>Linhas por segundo e CPU da aplicação por mil linhas</span></figcaption><div id="c-import2"></div></figure></div></div>
+ <div class="explain"><b>Como ler.</b> Barras mais curtas são melhores. A barra mostra a mediana das quatro rodadas; cada ponto é uma rodada, para que a dispersão fique visível. Como a durabilidade (fsync) e a escrita do heap acontecem no PostgreSQL, a diferença entre linguagens aqui reflete sobretudo o custo de gerar e serializar o texto do COPY no cliente. COPY é uma única observação por rodada, sem percentis.</div>
+</section>
+<section id="s-ref">
+ <h2>Operações de negócio (4 conexões, malha fechada)</h2>
+ <p class="lead">Perfil 40 mil · Carteira 12 mil · Relatório 800 · Emissão 6 mil · Baixa 6 mil · Transferência 6 mil · Misto 30 mil. Sequência de parâmetros idêntica, assinaturas conferidas.</p>
+ <div class="row">
+  <div><figure><figcaption><span>Vazão em operações/s (mediana e rodadas)</span><button class="tb" data-table="t-ref-ops">Tabela</button></figcaption><div id="c-ref-ops"></div><div id="t-ref-ops" class="tbl hidden"></div></figure></div>
+  <div><figure><figcaption><span>Latência p99 por operação, em ms (mediana e rodadas)</span><button class="tb" data-table="t-ref-p99">Tabela</button></figcaption><div id="c-ref-p99"></div><div id="t-ref-p99" class="tbl hidden"></div></figure></div>
+ </div>
+ <div class="row">
+  <div><figure><figcaption><span>Latência p50 por operação, em ms</span></figcaption><div id="c-ref-p50"></div></figure></div>
+  <div><figure><figcaption><span>Diferença Go contra Java na vazão mediana (%)</span></figcaption><div id="c-ref-diff"></div></figure></div>
+ </div>
+ <div class="explain"><b>Como ler.</b> Em vazão, maior é melhor; em latência, menor é melhor. O gráfico de diferença usa Java como base: valores positivos indicam Go mais rápido. Diferenças abaixo de 5% ou com sinal que muda entre pares são tratadas como inconclusivas. O p99 de fases curtas (Relatório tem só 800 operações) é sensível a um único evento, como um checkpoint ou uma pausa de GC.</div>
+ <h3>Variação entre rodadas (par a par)</h3>
+ <div id="t-pairs" class="tbl"></div>
+ <div class="explain"><b>Como ler.</b> Cada linha é uma fase; as colunas mostram a vazão de cada rodada na ordem executada. "Go/Java" é a razão das medianas. A coluna "consistente" marca se a direção da diferença se repetiu nos quatro pares.</div>
+</section>
+<section id="s-ramp">
+ <h2>Escalada de concorrência (malha fechada, 1 a 64 sessões)</h2>
+ <p class="lead">30 mil operações mistas por degrau, estado acumulado, sem recriar o esquema. Linha = mediana; faixa = mínimo e máximo das quatro rodadas.</p>
+ <div class="row">
+  <div><figure><figcaption><span>Vazão por número de sessões</span><button class="tb" data-table="t-ramp">Tabela</button></figcaption><div id="c-ramp-ops"></div></figure></div>
+  <div><figure><figcaption><span>p99 por número de sessões (ms, escala log)</span></figcaption><div id="c-ramp-p99"></div></figure></div>
+ </div>
+ <div id="t-ramp" class="tbl hidden"></div>
+ <div class="explain"><b>Como ler.</b> Mostra até onde a vazão cresce ao adicionar sessões e o preço disso no p99. O melhor ponto observado em malha fechada é o degrau de maior vazão mediana que passou no limite de p99 nas quatro rodadas. Com 11 núcleos compartilhados entre cliente e banco na mesma máquina, degraus com 32 e 64 sessões medem sobretudo contenção local.</div>
+ <div id="ramp-best"></div>
+</section>
+<section id="s-open">
+ <h2>Malha aberta: chegadas programadas (16 sessões)</h2>
+ <p class="lead">10 mil op/s por 8 s, depois 25, 40, 55, 70 e 90 mil op/s por 2 s. A latência conta desde o horário programado de chegada, incluindo fila e atraso do gerador. Todas as respostas são drenadas.</p>
+ <div class="row">
+  <div><figure><figcaption><span>p99 por taxa ofertada (ms, escala log) com o limite editável</span></figcaption><div id="c-open-p99"></div></figure></div>
+  <div><figure><figcaption><span>Vazão concluída contra a oferta (%)</span></figcaption><div id="c-open-thr"></div></figure></div>
+ </div>
+ <h3>Matriz de aprovação por rodada</h3>
+ <div id="t-open" class="tbl"></div>
+ <div id="open-best"></div>
+ <div class="explain"><b>Como ler.</b> Um ponto é aprovado quando as quatro rodadas daquela linguagem têm p99 abaixo do limite, vazão de pelo menos 99% da oferta e nenhuma falha. O maior degrau aprovado sem lacunas é o limite inferior observado. Janelas de 2 s medem rajadas, não SLA contínuo. Mude o limite de p99 no topo para ver como a aprovação se desloca.</div>
+</section>
+<section id="s-res">
+ <h2>CPU, memória e I/O</h2>
+ <p class="lead">Medidos de fora do processo (libproc, a cada 50 ms) com janela exata por fase: CPU da aplicação, CPU somada dos processos do PostgreSQL, pico de RSS, WAL gerado, blocos lidos/acertados no cache e contadores cumulativos do disco do host.</p>
+ <div class="row">
+  <div><figure><figcaption><span>CPU da aplicação por operação (µs de CPU/op, fase aberta a 10 mil op/s)</span><button class="tb" data-table="t-res">Tabela</button></figcaption><div id="c-cpu-app"></div></figure></div>
+  <div><figure><figcaption><span>CPU do PostgreSQL por operação (µs de CPU/op, mesma fase)</span></figcaption><div id="c-cpu-pg"></div></figure></div>
+ </div>
+ <div class="row">
+  <div><figure><figcaption><span>Pico de RSS da aplicação (MiB) por fase</span></figcaption><div id="c-rss"></div></figure></div>
+  <div><figure><figcaption><span>WAL gerado por operação (bytes) nas fases de escrita; I/O do host na tabela</span></figcaption><div id="c-io"></div></figure></div>
+ </div>
+ <div id="t-res" class="tbl hidden"></div>
+ <div class="explain"><b>Como ler.</b> CPU por operação é o que entra no modelo de custo: segundos de CPU do processo divididos pelas operações da fase. O RSS inclui páginas compartilhadas e, na JVM, o heap reservado, não só o usado. O WAL por operação deve ser praticamente igual entre as linguagens (mesmo SQL); diferenças grandes indicariam erro de implementação. Os contadores de disco são do host inteiro, então incluem I/O de terceiros; use-os como ordem de grandeza. Em fases de poucos segundos, o escalonador de checkpoints pode cair dentro ou fora da janela.</div>
+</section>
+<section id="s-confirm">
+ <h2>Confirmação em 1 milhão: operações isoladas e janela de 30 s</h2>
+ <p class="lead">Quatro processos novos (Java, Go, Go, Java): cada operação isolada a 10 mil op/s por 1 s, o misto por 5 s e depois a maior taxa comum aprovada por 30 s.</p>
+ <div id="confirm-body"></div>
+ <div class="explain"><b>Como ler.</b> As linhas isoladas são simulações independentes e não devem ser somadas. A janela de 30 s é um limite inferior de capacidade de rajada; não demonstra capacidade de produção. Duas amostras por pilha permitem ver a variação, não significância estatística.</div>
+</section>
+<section id="s-perguntas">
+ <h2>Dez perguntas antes de decidir uma migração</h2>
+ <ol class="q">
+  <li><b>Qual é a distribuição real de operações e o SLA?</b> Este estudo usa uma mistura sintética 50/20/10/10/10 e um limite de p99 de 100 ms. Se o tráfego real for dominado por relatórios ou por escritas, os números mudam.</li>
+  <li><b>Onde está o tempo hoje?</b> Nas duas pilhas a maior parte da CPU por operação ficou no PostgreSQL. Trocar a linguagem do cliente não reduz esse custo; índices, esquema e padrão de commit reduzem.</li>
+  <li><b>Quanto vale a diferença de memória?</b> O Go usou uma fração do RSS da JVM. Isso só vira dinheiro se a memória for o fator que define o tamanho das tarefas, o que depende do fator CPU/vCPU real.</li>
+  <li><b>Quantas réplicas e qual folga?</b> O modelo usa uma tarefa por pilha e 70% de ocupação. Produção exige pelo menos duas tarefas, zonas múltiplas e capacidade para failover.</li>
+  <li><b>Qual é o custo de reescrever e manter?</b> O estudo mede duas CLIs mínimas (sem HTTP, ORM, autenticação, observabilidade). O custo de migração do código, das pessoas e do ecossistema não entrou no cálculo.</li>
+  <li><b>O resultado se repete na AWS?</b> Um segundo de CPU no M3 Pro não é um segundo de vCPU Graviton. Antes de atribuir economia, repita com binários ARM64 em Fargate contra RDS restaurado do mesmo snapshot, por pelo menos 30 min por patamar.</li>
+  <li><b>Como fica o p99 com rede, pool e GC sob limite de heap?</b> Aqui o banco estava em loopback e a JVM sem limite de heap. Em contêiner com memória limitada e rede entre AZs, o comportamento de cauda pode ser outro.</li>
+  <li><b>Quais invariantes de negócio precisam de prova?</b> Reconciliação de saldos, partidas dobradas, idempotência de baixas e rejeição de duplicidade foram verificadas nas duas pilhas. A migração precisa carregar esses testes.</li>
+  <li><b>O que acontece em contenção real de contas?</b> A mistura não modela clientes muito disputados. Bloqueio ordenado funcionou, mas com poucos clientes quentes o gargalo é de locks, não de linguagem.</li>
+  <li><b>A diferença medida é maior do que a incerteza?</b> Quatro pares por escala mostram dispersão, não significância. Se a diferença de custo projetada for menor do que a variação entre pares ou do que os saltos de reserva, a decisão não deveria se apoiar nela.</li>
+ </ol>
+</section>
+<section id="s-metodo">
+ <h2>Metodologia, ambiente e limitações</h2>
+ <h3>Ambiente efetivamente usado</h3>
+ <div id="env" class="tbl"></div>
+ <h3>Protocolo registrado antes das medições</h3>
+ <pre id="protocol"></pre>
+ <h3>Limitações</h3>
+ <ul>
+  <li>Cliente e banco na mesma máquina, em loopback: concorrência local e cache do SO quente favorecem as duas pilhas igualmente, mas não representam rede e isolamento de produção.</li>
+  <li>Quatro pares por escala: suficiente para ver direção e dispersão, insuficiente para significância estatística. Nenhuma alegação estatística é feita.</li>
+  <li>Grande parte do trabalho é delegado ao PostgreSQL (CTEs, bloqueios, fsync). A linguagem do cliente influencia menos do que em workloads de CPU pura.</li>
+  <li>Fases de 1 a 2 segundos são rajadas; checkpoints e GC podem ou não cair na janela. Os contadores de disco são do host inteiro.</li>
+  <li>Número de cadastros não prevê usuários, taxa de chegada nem simultaneidade. A escala aqui é o tamanho das tabelas, não a capacidade de produção.</li>
+  <li>Custo é projeção com tarifas sob demanda e datas registradas, sem impostos, descontos, réplicas, IOPS de RDS, backup ou rede. Não foi criado nenhum recurso pago.</li>
+  <li>Os resultados do experimento original não foram consultados antes de concluir esta análise.</li>
+ </ul>
+ <h3>Rastreabilidade</h3>
+ <p class="small" id="trace"></p>
+</section>
+</main>
+<script>
+const D = /*__DATA__*/null;
+const PT = D.pt;
+const COLORS = {java: 'var(--java)', go: 'var(--go)'};
+const LANGS = ['java', 'go'];
+const LN = {java: 'Java', go: 'Go'};
+const RAMP = [1, 4, 8, 16, 32, 64];
+const STEPS = D.open_steps;
+const state = {scale: null, p99: 100, factor: 1, occ: 0.7, avgFrac: 0.5};
+const nf = (x, d = 0) => x == null || isNaN(x) ? '–' : Number(x).toLocaleString('pt-BR', {minimumFractionDigits: d, maximumFractionDigits: d});
+const ms = us => us == null ? '–' : nf(us / 1000, us < 10000 ? 2 : us < 100000 ? 1 : 0);
+const med = a => { a = a.filter(x => x != null && !isNaN(x)).slice().sort((x, y) => x - y); if (!a.length) return null; const m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
+const scales = [...new Set(D.runs.filter(r => r.kind === 'ref').map(r => r.scale))].sort((a, b) => a - b);
+const scaleLabel = s => s === 100000 ? '100 mil cadastros' : s === 1000000 ? '1 milhão de cadastros' : nf(s) + ' cadastros';
+const refRuns = (scale, lang) => D.runs.filter(r => r.kind === 'ref' && r.scale === scale && r.lang === lang && !r.error).sort((a, b) => a.pair - b.pair);
+const ph = (run, name) => run.phases.find(p => p.name === name);
+const vals = (scale, lang, name, f) => refRuns(scale, lang).map(r => { const p = ph(r, name); return p ? f(p) : null; });
+const approvedRate = (scale, lang, rate) => { const rs = refRuns(scale, lang); if (!rs.length) return null; return rs.every(r => { const p = ph(r, 'open:' + rate); return p && p.errors === 0 && p.p99_us < state.p99 * 1000 && p.ops_per_s >= 0.99 * rate; }); };
+const approvedList = (scale, lang) => STEPS.map(r => [r, approvedRate(scale, lang, r)]);
+const highestNoGap = list => { let best = 0; for (const [r, ok] of list) { if (ok) best = r; else break; } return best; };
+const commonRate = scale => { let best = 0; for (const r of STEPS) { if (approvedRate(scale, 'java', r) && approvedRate(scale, 'go', r)) best = r; else break; } return best; };
+
+// ---------- tooltip ----------
+const tip = document.getElementById('tip');
+function bindTips(root) {
+  root.querySelectorAll('[data-tip]').forEach(el => {
+    el.addEventListener('mousemove', e => { tip.textContent = el.dataset.tip; tip.style.display = 'block'; tip.style.left = Math.min(e.clientX + 14, innerWidth - 330) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; });
+    el.addEventListener('mouseleave', () => tip.style.display = 'none');
+  });
+}
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+// ---------- charts ----------
+// Horizontal grouped bars: cats × series; bar = value (median), optional points per series per cat.
+function hbars(el, cats, series, opt = {}) {
+  const W = 560, left = opt.left || 120, right = 70, rowH = opt.rowH || (series.length * 18 + 14), top = 8, bottom = 24;
+  const H = top + cats.length * rowH + bottom;
+  let max = 0;
+  series.forEach(s => { s.values.forEach(v => { if (v != null) max = Math.max(max, v); }); (s.points || []).forEach(ps => ps.forEach(v => { if (v != null) max = Math.max(max, v); })); });
+  if (opt.max) max = Math.max(max, opt.max);
+  if (!max) max = 1;
+  const x = v => left + (W - left - right) * v / max;
+  let g = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opt.aria || '')}">`;
+  const ticks = niceTicks(0, max, 5);
+  ticks.forEach(t => { g += `<line class="grid" x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${H - bottom}"/><text x="${x(t)}" y="${H - 8}" text-anchor="middle">${nf(t, ticks.dec)}</text>`; });
+  g += `<line class="axis" x1="${left}" x2="${left}" y1="${top}" y2="${H - bottom}"/>`;
+  if (opt.ref != null && opt.ref <= max) g += `<line class="ref" x1="${x(opt.ref)}" x2="${x(opt.ref)}" y1="${top}" y2="${H - bottom}"/><text x="${x(opt.ref) + 4}" y="${top + 10}">${esc(opt.refLabel || '')}</text>`;
+  cats.forEach((c, i) => {
+    const y0 = top + i * rowH;
+    g += `<text class="cat" x="${left - 8}" y="${y0 + rowH / 2 + 4}" text-anchor="end">${esc(c)}</text>`;
+    series.forEach((s, k) => {
+      const v = s.values[i]; if (v == null) return;
+      const bh = 12, y = y0 + 7 + k * 18;
+      const w = Math.max(0, x(v) - left);
+      const tipTxt = `${s.name} · ${c}\n${opt.fmt ? opt.fmt(v) : nf(v)}${s.points ? '\nRodadas: ' + s.points[i].map(p => opt.fmt ? opt.fmt(p) : nf(p)).join(' · ') : ''}`;
+      g += `<path d="M${left},${y} h${Math.max(w - 4, 0)} a4,4 0 0 1 4,4 v${bh - 8} a4,4 0 0 1 -4,4 h-${Math.max(w - 4, 0)} z" fill="${s.color}" data-tip="${esc(tipTxt)}"/>`;
+      if (s.points) s.points[i].forEach(p => { if (p != null) g += `<circle class="dot" cx="${x(p)}" cy="${y + bh / 2}" r="3.5" fill="${s.color}" data-tip="${esc(tipTxt)}"/>`; });
+      g += `<text class="val" x="${x(Math.max(v, ...(s.points ? s.points[i].filter(p => p != null) : [v]))) + 6}" y="${y + bh - 2}">${opt.fmt ? opt.fmt(v) : nf(v)}</text>`;
+    });
+  });
+  g += '</svg>';
+  el.innerHTML = legend(series) + g;
+  bindTips(el);
+}
+function legend(series) { return `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}</div>`; }
+function niceTicks(min, max, n) {
+  const span = max - min || 1, raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const steps = [1, 2, 2.5, 5, 10]; let step = steps.map(s => s * mag).find(s => span / s <= n) || 10 * mag;
+  const out = []; for (let t = Math.ceil(min / step) * step; t <= max + 1e-9; t += step) out.push(+t.toFixed(10));
+  out.dec = step < 1 ? Math.ceil(-Math.log10(step)) : 0; return out;
+}
+// Diverging horizontal bars (percent difference, Java base)
+function divbars(el, cats, values, opt = {}) {
+  const W = 560, left = 120, right = 60, rowH = 26, top = 8, bottom = 24, H = top + cats.length * rowH + bottom;
+  let max = Math.max(5, ...values.map(v => Math.abs(v || 0))); max = Math.ceil(max / 5) * 5;
+  const x = v => left + (W - left - right) * (v + max) / (2 * max);
+  let g = `<svg viewBox="0 0 ${W} ${H}">`;
+  const ticks = niceTicks(-max, max, 6);
+  ticks.forEach(t => g += `<line class="grid" x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${H - bottom}"/><text x="${x(t)}" y="${H - 8}" text-anchor="middle">${nf(t)}%</text>`);
+  g += `<line class="axis" x1="${x(0)}" x2="${x(0)}" y1="${top}" y2="${H - bottom}"/>`;
+  [-5, 5].forEach(t => g += `<line class="ref" x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${H - bottom}"/>`);
+  g += `<text x="${x(5) + 3}" y="${top + 10}">±5% = inconclusivo</text>`;
+  cats.forEach((c, i) => {
+    const v = values[i]; const y = top + i * rowH + 7;
+    g += `<text class="cat" x="${left - 8}" y="${y + 10}" text-anchor="end">${esc(c)}</text>`;
+    if (v == null) return;
+    const x0 = Math.min(x(0), x(v)), w = Math.abs(x(v) - x(0));
+    const col = v >= 0 ? 'var(--go)' : 'var(--java)';
+    g += `<rect x="${x0}" y="${y}" width="${w}" height="12" rx="3" fill="${col}" data-tip="${esc(c + ': Go ' + (v >= 0 ? '+' : '') + nf(v, 1) + '% em relação ao Java')}"/>`;
+    g += `<text class="val" x="${v >= 0 ? x(v) + 5 : x(v) - 5}" y="${y + 10}" text-anchor="${v >= 0 ? 'start' : 'end'}">${v >= 0 ? '+' : ''}${nf(v, 1)}%</text>`;
+  });
+  g += '</svg>';
+  el.innerHTML = `<div class="legend"><span><i style="background:var(--go)"></i>Go mais rápido</span><span><i style="background:var(--java)"></i>Java mais rápido</span></div>` + g;
+  bindTips(el);
+}
+// Line chart with optional min-max band and reference line. xs are categorical positions.
+function lines(el, xLabels, series, opt = {}) {
+  const W = 560, H = 260, left = 60, right = 60, top = 14, bottom = 34;
+  let vmin = Infinity, vmax = -Infinity;
+  series.forEach(s => { s.ys.forEach(v => { if (v != null) { vmin = Math.min(vmin, v); vmax = Math.max(vmax, v); } }); (s.lo || []).forEach(v => { if (v != null) vmin = Math.min(vmin, v); }); (s.hi || []).forEach(v => { if (v != null) vmax = Math.max(vmax, v); }); });
+  if (opt.ref != null) { vmin = Math.min(vmin, opt.ref); vmax = Math.max(vmax, opt.ref); }
+  if (opt.log) { vmin = Math.max(vmin, 0.01); }
+  else { vmin = 0; }
+  if (opt.max) vmax = Math.max(vmax, opt.max);
+  const sy = opt.log ? v => top + (H - top - bottom) * (1 - (Math.log10(v) - Math.log10(vmin)) / (Math.log10(vmax * 1.3) - Math.log10(vmin))) : v => top + (H - top - bottom) * (1 - v / (vmax * 1.08));
+  const sx = i => left + (W - left - right) * (xLabels.length === 1 ? 0.5 : i / (xLabels.length - 1));
+  let g = `<svg viewBox="0 0 ${W} ${H}">`;
+  let ticks;
+  if (opt.log) { ticks = []; for (let e = Math.floor(Math.log10(vmin)); e <= Math.ceil(Math.log10(vmax)); e++) ticks.push(Math.pow(10, e)); ticks.dec = 0; ticks = ticks.filter(t => t >= vmin && t <= vmax * 1.3); }
+  else ticks = niceTicks(0, vmax, 5);
+  ticks.forEach(t => g += `<line class="grid" x1="${left}" x2="${W - right}" y1="${sy(t)}" y2="${sy(t)}"/><text x="${left - 6}" y="${sy(t) + 4}" text-anchor="end">${opt.yfmt ? opt.yfmt(t) : nf(t, ticks.dec)}</text>`);
+  g += `<line class="axis" x1="${left}" x2="${W - right}" y1="${H - bottom}" y2="${H - bottom}"/>`;
+  xLabels.forEach((l, i) => g += `<text x="${sx(i)}" y="${H - 14}" text-anchor="middle">${esc(l)}</text>`);
+  if (opt.xTitle) g += `<text x="${(left + W - right) / 2}" y="${H - 1}" text-anchor="middle">${esc(opt.xTitle)}</text>`;
+  if (opt.ref != null) g += `<line class="ref" x1="${left}" x2="${W - right}" y1="${sy(opt.ref)}" y2="${sy(opt.ref)}"/><text x="${left + 4}" y="${sy(opt.ref) - 5}">${esc(opt.refLabel || '')}</text>`;
+  series.forEach(s => {
+    if (s.lo && s.hi) {
+      const pts = []; const back = [];
+      s.lo.forEach((v, i) => { if (v != null && s.hi[i] != null) { pts.push(`${sx(i)},${sy(Math.max(v, vmin))}`); back.unshift(`${sx(i)},${sy(Math.max(s.hi[i], vmin))}`); } });
+      if (pts.length > 1) g += `<polygon points="${pts.concat(back).join(' ')}" fill="${s.color}" opacity="0.15"/>`;
+    }
+    const pts = s.ys.map((v, i) => v == null ? null : `${sx(i)},${sy(Math.max(v, vmin))}`).filter(Boolean);
+    g += `<polyline points="${pts.join(' ')}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    s.ys.forEach((v, i) => { if (v == null) return; const t = `${s.name} · ${xLabels[i]}\n${opt.yfmt ? opt.yfmt(v) : nf(v)}${s.lo ? `\nmín ${opt.yfmt ? opt.yfmt(s.lo[i]) : nf(s.lo[i])} · máx ${opt.yfmt ? opt.yfmt(s.hi[i]) : nf(s.hi[i])}` : ''}${s.extra ? '\n' + s.extra[i] : ''}`; g += `<circle class="dot" cx="${sx(i)}" cy="${sy(Math.max(v, vmin))}" r="4.5" fill="${s.color}" data-tip="${esc(t)}"/>`; });
+    const li = s.ys.length - 1; if (s.ys[li] != null) g += `<text class="val" x="${sx(li) + 8}" y="${sy(Math.max(s.ys[li], vmin)) + 4}">${esc(s.name)}</text>`;
+  });
+  g += '</svg>';
+  el.innerHTML = legend(series) + g;
+  bindTips(el);
+}
+function table(el, head, rows, cls) {
+  el.innerHTML = `<table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${c == null ? '–' : c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+const chip = ok => ok == null ? '<span class="chip na">sem dado</span>' : ok ? '<span class="chip ok">aprovado</span>' : '<span class="chip bad">reprovado</span>';
+const pill = lang => `<span class="chip pill-${lang}">${LN[lang]}</span>`;
+
+// ---------- sections ----------
+function render() {
+  const sc = state.scale;
+  document.getElementById('lead').textContent = `${scaleLabel(sc)} · ${refRuns(sc, 'java').length} execuções Java e ${refRuns(sc, 'go').length} Go em pares alternados · limite de p99 = ${nf(state.p99)} ms · gerado em ${new Date(D.generated).toLocaleString('pt-BR')}.`;
+  renderVerdicts(sc); renderKpis(sc); renderImport(sc); renderRef(sc); renderRamp(sc); renderOpen(sc); renderRes(sc); renderConfirm(); renderCost(sc); renderAnalysis(); renderEnv();
+}
+function renderVerdicts(sc) {
+  const sign = v => (v >= 0 ? '+' : '') + nf(v, 1) + '%';
+  const vt = (tag, v, d) => `<div class="tile"><div class="tag">${tag}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
+  const mx = LANGS.map(l => med(vals(sc, l, 'mixed', p => p.ops_per_s)));
+  const within = REF.filter(p => { const j = med(vals(sc, 'java', p, x => x.ops_per_s)), g = med(vals(sc, 'go', p, x => x.ops_per_s)); return Math.abs(g / j - 1) < 0.05; }).length;
+  const mixDiff = (mx[1] / mx[0] - 1) * 100;
+  const perf = Math.abs(mixDiff) < 10 ? 'Equivalente' : (mixDiff > 0 ? 'Go à frente' : 'Java à frente');
+  const ap = LANGS.map(l => highestNoGap(approvedList(sc, l)));
+  const cpu = LANGS.map(l => med(vals(sc, l, 'open:10000', p => p.ext ? p.ext.app_cpu_s / p.ops * 1e6 : null)));
+  const rss = LANGS.map(l => Math.max(...vals(sc, l, 'open:10000', p => p.ext ? p.ext.app_rss_peak / 2 ** 20 : null).filter(x => x != null)));
+  const c = commonRate(sc), cm10 = costModel(sc, 10000), cmc = c ? costModel(sc, c) : null;
+  const tiles = [];
+  tiles.push(vt('Desempenho', perf, `Misto com 4 conexões: ${nf(mx[0])} (Java) × ${nf(mx[1])} op/s (Go), Go ${sign(mixDiff)}. ${within} de 7 operações dentro de ±5%.`));
+  tiles.push(vt('Capacidade (p99 < ' + nf(state.p99) + ' ms)', ap[0] === ap[1] ? 'Igual' : (ap[0] > ap[1] ? 'Java maior' : 'Go maior'), `Maior taxa aberta aprovada: Java ${ap[0] ? nf(ap[0]) : 'nenhuma'} · Go ${ap[1] ? nf(ap[1]) : 'nenhuma'} op/s. O limite é o PostgreSQL, não o cliente.`));
+  tiles.push(vt('Recursos', `CPU: Java −${nf((1 - cpu[0] / cpu[1]) * 100)}% · RAM: Go −${nf((1 - rss[1] / rss[0]) * 100)}%`, `A 10 mil op/s: ${nf(cpu[0], 1)} × ${nf(cpu[1], 1)} µs de CPU/op e ${nf(rss[0])} × ${nf(rss[1])} MiB de RSS (Java × Go).`));
+  if (cm10) tiles.push(vt('Custo projetado', `${cm10.diffPct === 0 ? 'Igual' : (cm10.diffPct > 0 ? 'Go ' + sign(cm10.diffPct) : 'Java ' + sign(-cm10.diffPct))}`, `US$ ${nf(cm10.java.perMillion, 4)} (Java) × ${nf(cm10.go.perMillion, 4)} (Go) por milhão a 10 mil op/s${cmc ? `; a ${nf(c)} op/s: ${nf(cmc.java.perMillion, 4)} × ${nf(cmc.go.perMillion, 4)} (${sign(cmc.diffPct)})` : ''}. Banco = ${nf(cm10.java.dbShare * 100)}% do total.`));
+  else tiles.push(vt('Custo projetado', 'Não calculado', '10 mil op/s não foi aprovado pelas duas pilhas com o limite atual.'));
+  document.getElementById('verdicts').innerHTML = tiles.join('');
+  document.getElementById('headline').textContent = `Em resumo: neste workload de ERP e banking, trocar Java (pgJDBC) por Go (pgx) não muda a vazão nem a capacidade aprovada, porque o custo está no PostgreSQL; o Go usa muito menos memória, mas gasta mais CPU por operação, e o custo projetado na AWS é igual nos degraus comuns ou ligeiramente favorável ao Java por arredondamento das tarefas. A decisão de migrar precisa se apoiar em outros fatores (equipe, ecossistema, operação), não em desempenho ou custo de infraestrutura.`;
+}
+function renderKpis(sc) {
+  const tiles = [];
+  const imp = LANGS.map(l => med(vals(sc, l, 'import', p => p.elapsed_ns / 1e9)));
+  tiles.push(tile('Importação (mediana)', `${nf(imp[0], 2)} s · ${nf(imp[1], 2)} s`, `Java · Go. Go ${nf((imp[1] / imp[0] - 1) * 100, 1)}% em relação ao Java.`));
+  const mx = LANGS.map(l => med(vals(sc, l, 'mixed', p => p.ops_per_s)));
+  tiles.push(tile('Misto, 4 conexões (op/s)', `${nf(mx[0])} · ${nf(mx[1])}`, `Java · Go. Go ${(mx[1] / mx[0] - 1) >= 0 ? '+' : ''}${nf((mx[1] / mx[0] - 1) * 100, 1)}%.`));
+  const p99 = LANGS.map(l => med(vals(sc, l, 'mixed', p => p.p99_us)));
+  tiles.push(tile('p99 do misto, 4 conexões', `${ms(p99[0])} · ${ms(p99[1])} ms`, 'Java · Go, mediana das rodadas.'));
+  const ap = LANGS.map(l => highestNoGap(approvedList(sc, l)));
+  tiles.push(tile('Maior taxa aberta aprovada', `${ap[0] ? nf(ap[0] / 1000) + ' mil' : 'nenhuma'} · ${ap[1] ? nf(ap[1] / 1000) + ' mil' : 'nenhuma'}`, `op/s, Java · Go, sem lacunas, p99 < ${nf(state.p99)} ms nas 4 rodadas. Comum: ${commonRate(sc) ? nf(commonRate(sc) / 1000) + ' mil' : 'nenhuma'}.`));
+  const rss = LANGS.map(l => Math.max(...vals(sc, l, 'open:10000', p => p.ext ? p.ext.app_rss_peak / 2 ** 20 : null).filter(x => x != null)));
+  tiles.push(tile('Pico de RSS (10 mil op/s)', `${nf(rss[0])} · ${nf(rss[1])} MiB`, 'Java · Go, maior das rodadas.'));
+  const cpu = LANGS.map(l => med(vals(sc, l, 'open:10000', p => p.ext ? p.ext.app_cpu_s / p.ops * 1e6 : null)));
+  tiles.push(tile('CPU da aplicação por operação', `${nf(cpu[0], 1)} · ${nf(cpu[1], 1)} µs`, `Java · Go, mediana a 10 mil op/s. Go ${nf((cpu[1] / cpu[0] - 1) * 100, 1)}%.`));
+  const cm = costModel(sc, 10000);
+  if (cm) tiles.push(tile('Custo projetado por milhão (10 mil op/s)', `US$ ${nf(cm.java.perMillion, 4)} · ${nf(cm.go.perMillion, 4)}`, `Java · Go. Diferença ${cm.diffPct >= 0 ? '+' : ''}${nf(cm.diffPct, 1)}% (base Java). Banco: ${nf(cm.java.dbShare * 100)}% do total Java.`));
+  else tiles.push(tile('Custo projetado por milhão', 'não calculado', '10 mil op/s não foi aprovado pelas duas pilhas com o limite atual.'));
+  document.getElementById('kpis').innerHTML = tiles.join('');
+}
+const tile = (l, v, d) => `<div class="tile"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
+
+function renderImport(sc) {
+  const el = document.getElementById('c-import');
+  const series = LANGS.map(l => ({name: LN[l], color: COLORS[l], values: [med(vals(sc, l, 'import', p => p.elapsed_ns / 1e9))], points: [vals(sc, l, 'import', p => p.elapsed_ns / 1e9)]}));
+  hbars(el, ['Importação'], series, {fmt: v => nf(v, 2) + ' s', rowH: 56});
+  const el2 = document.getElementById('c-import2');
+  const s2 = LANGS.map(l => ({name: LN[l], color: COLORS[l], values: [med(vals(sc, l, 'import', p => p.ops_per_s)) / 1000, med(vals(sc, l, 'import', p => p.ext ? p.ext.app_cpu_s / p.ops * 1000 * 1000 : null))], points: [vals(sc, l, 'import', p => p.ops_per_s / 1000), vals(sc, l, 'import', p => p.ext ? p.ext.app_cpu_s / p.ops * 1e6 : null)]}));
+  hbars(el2, ['mil linhas/s', 'ms CPU/mil linhas'], s2, {fmt: v => nf(v, 1), left: 130});
+  const rows = [];
+  LANGS.forEach(l => refRuns(sc, l).forEach(r => { const p = ph(r, 'import'); if (p) rows.push([pill(l) + ' par ' + r.pair, nf(p.elapsed_ns / 1e9, 3), nf(p.ops_per_s), nf(p.ext.app_cpu_s, 2), nf(p.ext.pg_cpu_s, 2), nf(p.wal_bytes / 2 ** 20, 1), nf(p.ext.app_rss_peak / 2 ** 20), nf(p.ext.disk_write_bytes / 2 ** 20, 1)]); }));
+  table(document.getElementById('t-import'), ['Execução', 'Tempo (s)', 'Linhas/s', 'CPU app (s)', 'CPU PG (s)', 'WAL (MiB)', 'RSS pico (MiB)', 'Disco escrito host (MiB)'], rows);
+}
+function renderRef(sc) {
+  const cats = REF.map(p => PT[p]);
+  const ops = LANGS.map(l => ({name: LN[l], color: COLORS[l], values: REF.map(p => med(vals(sc, l, p, x => x.ops_per_s))), points: REF.map(p => vals(sc, l, p, x => x.ops_per_s))}));
+  hbars(document.getElementById('c-ref-ops'), cats, ops, {fmt: v => nf(v)});
+  const p99 = LANGS.map(l => ({name: LN[l], color: COLORS[l], values: REF.map(p => med(vals(sc, l, p, x => x.p99_us)) / 1000), points: REF.map(p => vals(sc, l, p, x => x.p99_us / 1000))}));
+  hbars(document.getElementById('c-ref-p99'), cats, p99, {fmt: v => nf(v, 2) + ' ms'});
+  const p50 = LANGS.map(l => ({name: LN[l], color: COLORS[l], values: REF.map(p => med(vals(sc, l, p, x => x.p50_us)) / 1000), points: REF.map(p => vals(sc, l, p, x => x.p50_us / 1000))}));
+  hbars(document.getElementById('c-ref-p50'), cats, p50, {fmt: v => nf(v, 3) + ' ms'});
+  divbars(document.getElementById('c-ref-diff'), cats, REF.map((p, i) => (ops[1].values[i] / ops[0].values[i] - 1) * 100));
+  const mk = f => REF.map(p => [PT[p], ...LANGS.flatMap(l => vals(sc, l, p, f).map(v => nf(v, f === fOps ? 0 : 2))), ...LANGS.map(l => nf(med(vals(sc, l, p, f)), f === fOps ? 0 : 2))]);
+  const fOps = x => x.ops_per_s, fP99 = x => x.p99_us / 1000;
+  const head = ['Fase', 'Java r1', 'Java r2', 'Java r3', 'Java r4', 'Go r1', 'Go r2', 'Go r3', 'Go r4', 'Mediana Java', 'Mediana Go'];
+  table(document.getElementById('t-ref-ops'), head, mk(fOps));
+  table(document.getElementById('t-ref-p99'), head, mk(fP99));
+  // pairs table
+  const rows = REF.map(p => {
+    const j = vals(sc, 'java', p, fOps), g = vals(sc, 'go', p, fOps);
+    const ratios = j.map((v, i) => g[i] / v);
+    const consistent = ratios.every(r => r > 1) || ratios.every(r => r < 1);
+    const mj = med(j), mg = med(g), ratio = mg / mj;
+    const verdict = Math.abs(ratio - 1) < 0.05 || !consistent ? 'inconclusivo' : (ratio > 1 ? 'Go mais rápido' : 'Java mais rápido');
+    return [PT[p], ...j.map(v => nf(v)), ...g.map(v => nf(v)), nf(ratio, 3), ratios.map(r => nf(r, 2)).join(' · '), consistent ? '<span class="chip ok">sim</span>' : '<span class="chip bad">não</span>', verdict];
+  });
+  table(document.getElementById('t-pairs'), ['Fase (op/s)', 'Java r1', 'Java r2', 'Java r3', 'Java r4', 'Go r1', 'Go r2', 'Go r3', 'Go r4', 'Go/Java (medianas)', 'Go/Java por par', 'Consistente', 'Leitura'], rows);
+}
+const REF = ['profile', 'portfolio', 'report', 'issue', 'settle', 'transfer', 'mixed'];
+function renderRamp(sc) {
+  const xl = RAMP.map(String);
+  const ser = f => LANGS.map(l => { const per = RAMP.map(w => vals(sc, l, 'ramp:' + w, f)); return {name: LN[l], color: COLORS[l], ys: per.map(med), lo: per.map(a => Math.min(...a.filter(x => x != null))), hi: per.map(a => Math.max(...a.filter(x => x != null)))}; });
+  lines(document.getElementById('c-ramp-ops'), xl, ser(p => p.ops_per_s), {xTitle: 'sessões', yfmt: v => nf(v)});
+  lines(document.getElementById('c-ramp-p99'), xl, ser(p => p.p99_us / 1000), {xTitle: 'sessões', log: true, ref: state.p99, refLabel: `limite ${nf(state.p99)} ms`, yfmt: v => nf(v, v < 1 ? 2 : v < 10 ? 1 : 0) + ' ms'});
+  const rows = RAMP.map(w => [w + ' sessões', ...LANGS.flatMap(l => [nf(med(vals(sc, l, 'ramp:' + w, p => p.ops_per_s))), ms(med(vals(sc, l, 'ramp:' + w, p => p.p50_us))), ms(med(vals(sc, l, 'ramp:' + w, p => p.p99_us))), ms(Math.max(...vals(sc, l, 'ramp:' + w, p => p.p99_us))), nf(med(vals(sc, l, 'ramp:' + w, p => p.ext ? p.ext.app_cpu_s / p.ops * 1e6 : null)), 1), nf(med(vals(sc, l, 'ramp:' + w, p => p.ext ? p.ext.pg_cpu_s / p.ops * 1e6 : null)), 1)])]);
+  table(document.getElementById('t-ramp'), ['Degrau', 'Java op/s', 'Java p50', 'Java p99', 'Java pior p99', 'Java µs CPU/op', 'PG µs/op (Java)', 'Go op/s', 'Go p50', 'Go p99', 'Go pior p99', 'Go µs CPU/op', 'PG µs/op (Go)'], rows);
+  const best = LANGS.map(l => { let b = null; RAMP.forEach(w => { const p99s = vals(sc, l, 'ramp:' + w, p => p.p99_us); const ok = p99s.length && p99s.every(v => v < state.p99 * 1000); const o = med(vals(sc, l, 'ramp:' + w, p => p.ops_per_s)); if (ok && (!b || o > b.ops)) b = {w, ops: o}; }); return b; });
+  document.getElementById('ramp-best').innerHTML = `<p><b>Melhor ponto observado em malha fechada</b> (maior vazão mediana entre os degraus com p99 &lt; ${nf(state.p99)} ms nas quatro rodadas): ${LANGS.map((l, i) => `${pill(l)} ${best[i] ? `${nf(best[i].ops)} op/s com ${best[i].w} sessões` : 'nenhum degrau aprovado'}`).join(' &nbsp; ')}.</p>`;
+}
+function renderOpen(sc) {
+  const xl = STEPS.map(r => nf(r / 1000) + ' mil');
+  const ser = f => LANGS.map(l => { const per = STEPS.map(r => vals(sc, l, 'open:' + r, f)); return {name: LN[l], color: COLORS[l], ys: per.map(med), lo: per.map(a => a.length ? Math.min(...a.filter(x => x != null)) : null), hi: per.map(a => a.length ? Math.max(...a.filter(x => x != null)) : null)}; });
+  lines(document.getElementById('c-open-p99'), xl, ser(p => p.p99_us / 1000), {xTitle: 'taxa ofertada (op/s)', log: true, ref: state.p99, refLabel: `limite ${nf(state.p99)} ms`, yfmt: v => nf(v, v < 1 ? 2 : v < 10 ? 1 : 0) + ' ms'});
+  lines(document.getElementById('c-open-thr'), xl, ser(p => p.ops_per_s / p.rate * 100), {xTitle: 'taxa ofertada (op/s)', ref: 99, refLabel: '99%', max: 100, yfmt: v => nf(v, 1) + '%'});
+  const rows = STEPS.map(r => [nf(r) + ' op/s', ...LANGS.flatMap(l => { const rs = refRuns(sc, l); const cells = rs.map(run => { const p = ph(run, 'open:' + r); if (!p) return '–'; const ok = p.errors === 0 && p.p99_us < state.p99 * 1000 && p.ops_per_s >= 0.99 * r; return `<span class="${ok ? 'ok' : 'bad'}" data-tip="${esc(`p99 ${ms(p.p99_us)} ms · vazão ${nf(p.ops_per_s / r * 100, 1)}% · ≥100 ms: ${nf(p.slow_ge_100ms)} · atrasos de despacho: ${nf(p.late_dispatch || 0)}`)}"> ${ms(p.p99_us)} ms / ${nf(p.ops_per_s / r * 100, 1)}%</span>`; }); return [...cells, chip(approvedRate(sc, l, r))]; })]);
+  table(document.getElementById('t-open'), ['Oferta', 'Java r1', 'Java r2', 'Java r3', 'Java r4', 'Java', 'Go r1', 'Go r2', 'Go r3', 'Go r4', 'Go'], rows);
+  bindTips(document.getElementById('t-open'));
+  const hj = highestNoGap(approvedList(sc, 'java')), hg = highestNoGap(approvedList(sc, 'go')), c = commonRate(sc);
+  document.getElementById('open-best').innerHTML = `<p><b>Maior degrau aprovado sem lacunas:</b> ${pill('java')} ${hj ? nf(hj) + ' op/s' : 'nenhum'} &nbsp; ${pill('go')} ${hg ? nf(hg) + ' op/s' : 'nenhum'} &nbsp; <b>Comum às duas pilhas:</b> ${c ? nf(c) + ' op/s' : 'nenhum'}. Cada célula mostra p99 / vazão concluída.</p>`;
+}
+function renderRes(sc) {
+  const cats = ['Perfil', 'Carteira', 'Relatório', 'Emissão', 'Baixa', 'Transferência', 'Misto 4 sess.', 'Aberto 10 mil/s'];
+  const names = [...REF, 'open:10000'];
+  const mkS = f => LANGS.map(l => ({name: LN[l], color: COLORS[l], values: names.map(n => med(vals(sc, l, n, f))), points: names.map(n => vals(sc, l, n, f))}));
+  hbars(document.getElementById('c-cpu-app'), cats, mkS(p => p.ext ? p.ext.app_cpu_s / p.ops * 1e6 : null), {fmt: v => nf(v, 1) + ' µs'});
+  hbars(document.getElementById('c-cpu-pg'), cats, mkS(p => p.ext ? p.ext.pg_cpu_s / p.ops * 1e6 : null), {fmt: v => nf(v, 1) + ' µs'});
+  const rssNames = ['import', ...REF, 'ramp:16', 'ramp:64', 'open:10000', 'open:90000'];
+  const rssCats = ['Importação', ...REF.map(p => PT[p]), '16 sessões', '64 sessões', 'Aberto 10 mil/s', 'Aberto 90 mil/s'];
+  hbars(document.getElementById('c-rss'), rssCats, LANGS.map(l => ({name: LN[l], color: COLORS[l], values: rssNames.map(n => Math.max(...vals(sc, l, n, p => p.ext ? p.ext.app_rss_peak / 2 ** 20 : null).filter(x => x != null))), points: rssNames.map(n => vals(sc, l, n, p => p.ext ? p.ext.app_rss_peak / 2 ** 20 : null))})), {fmt: v => nf(v) + ' MiB'});
+  const wn = ['issue', 'settle', 'transfer', 'mixed', 'open:10000'], wc = ['Emissão', 'Baixa', 'Transferência', 'Misto', 'Aberto 10 mil/s'];
+  const io = LANGS.flatMap(l => [{name: LN[l] + ' WAL bytes/op', color: COLORS[l], values: wn.map(n => med(vals(sc, l, n, p => p.wal_bytes / p.ops)))}]);
+  hbars(document.getElementById('c-io'), wc, io, {fmt: v => nf(v) + ' B'});
+  const rows = [];
+  ['import', ...REF, ...RAMP.map(w => 'ramp:' + w), ...STEPS.map(r => 'open:' + r)].forEach(n => LANGS.forEach(l => {
+    const f = g => med(vals(sc, l, n, g));
+    rows.push([n, pill(l), nf(f(p => p.ext ? p.ext.app_cpu_s : null), 2), nf(f(p => p.ext ? p.ext.pg_cpu_s : null), 2), nf(f(p => p.ext ? p.ext.app_cpu_s / p.ops * 1e6 : null), 1), nf(f(p => p.ext ? p.ext.pg_cpu_s / p.ops * 1e6 : null), 1), nf(Math.max(...vals(sc, l, n, p => p.ext ? p.ext.app_rss_peak / 2 ** 20 : 0))), nf(f(p => p.wal_bytes / 2 ** 20), 1), nf(f(p => p.blks_read)), nf(f(p => p.blks_hit)), nf(f(p => p.ext ? p.ext.disk_read_bytes / 2 ** 20 / p.ext.wall_s : null), 1), nf(f(p => p.ext ? p.ext.disk_write_bytes / 2 ** 20 / p.ext.wall_s : null), 1), nf(f(p => p.ext ? p.ext.disk_read_ops / p.ext.wall_s : null)), nf(f(p => p.ext ? p.ext.disk_write_ops / p.ext.wall_s : null))]);
+  }));
+  table(document.getElementById('t-res'), ['Fase', 'Pilha', 'CPU app (s)', 'CPU PG (s)', 'µs CPU app/op', 'µs CPU PG/op', 'RSS pico (MiB)', 'WAL (MiB)', 'Blocos lidos', 'Blocos em cache', 'Leitura host MiB/s', 'Escrita host MiB/s', 'IOPS leitura', 'IOPS escrita'], rows);
+}
+function renderConfirm() {
+  const el = document.getElementById('confirm-body');
+  const runs = D.runs.filter(r => r.kind === 'confirm' && !r.error).sort((a, b) => a.pair - b.pair);
+  if (!runs.length) { el.innerHTML = `<div class="warnbox">Confirmação não executada: ${D.summary && D.summary.scales && D.summary.scales['1000000'] ? 'nenhum degrau aberto foi aprovado em sequência pelas duas pilhas em 1 milhão.' : 'os dados de 1 milhão não estão disponíveis.'}</div>`; return; }
+  const isoNames = ['iso:profile', 'iso:portfolio', 'iso:report', 'iso:issue', 'iso:settle', 'iso:transfer', 'iso:mixed'];
+  const isoCats = ['Perfil', 'Carteira', 'Relatório', 'Emissão', 'Baixa', 'Transferência', 'Misto (5 s)'];
+  const by = l => runs.filter(r => r.lang === l);
+  const rows = isoNames.map((n, i) => [isoCats[i], ...LANGS.flatMap(l => { const ps = by(l).map(r => ph(r, n)).filter(Boolean); const ok = ps.length && ps.every(p => p.errors === 0 && p.p99_us < state.p99 * 1000 && p.ops_per_s >= 9900); return [ps.map(p => ms(p.p99_us)).join(' · '), ps.map(p => nf(p.ops_per_s / 100, 1) + '%').join(' · '), nf(med(ps.map(p => p.ext.app_cpu_s / p.ops * 1e6)), 1), nf(med(ps.map(p => p.ext.pg_cpu_s / p.ops * 1e6)), 1), chip(ok)]; })]);
+  let html = `<h3>Operações isoladas a 10 mil op/s (1 s cada; duas amostras por pilha)</h3><div class="tbl">`;
+  html += `<table><thead><tr><th>Operação</th><th>Java p99 (ms)</th><th>Java vazão</th><th>Java µs CPU/op</th><th>PG µs/op</th><th>Java</th><th>Go p99 (ms)</th><th>Go vazão</th><th>Go µs CPU/op</th><th>PG µs/op</th><th>Go</th></tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  // isolated cost
+  const pr = D.prices;
+  html += `<h3>Custo projetado por operação isolada (10 mil op/s, fator ${nf(state.factor, 1)}, ocupação ${nf(state.occ * 100)}%)</h3><div class="tbl"><table><thead><tr><th>Operação</th><th>Tarefa Java</th><th>Tarefa Go</th><th>RDS (comum)</th><th>US$/milhão Java</th><th>US$/milhão Go</th><th>Diferença (base Java)</th></tr></thead><tbody>`;
+  isoNames.forEach((n, i) => {
+    const ps = {}; LANGS.forEach(l => ps[l] = by(l).map(r => ph(r, n)).filter(Boolean));
+    const ok = LANGS.every(l => ps[l].length && ps[l].every(p => p.errors === 0 && p.p99_us < state.p99 * 1000 && p.ops_per_s >= 9900));
+    if (!ok) { html += `<tr><td>${isoCats[i]}</td><td colspan="6" class="muted">não calculado: reprovado por pelo menos uma pilha</td></tr>`; return; }
+    const cm = costFrom(l => med(ps[l].map(p => p.ext.app_cpu_s / p.ops)), l => Math.max(...ps[l].map(p => p.ext.app_rss_peak)), l => med(ps[l].map(p => p.ext.pg_cpu_s / p.ops)), 10000);
+    html += `<tr><td>${isoCats[i]}</td><td>${cm.java.task.vcpu} vCPU / ${cm.java.task.gb} GB</td><td>${cm.go.task.vcpu} vCPU / ${cm.go.task.gb} GB</td><td>${cm.db.cls.class}</td><td>${nf(cm.java.perMillion, 2)}</td><td>${nf(cm.go.perMillion, 2)}</td><td>${cm.diffPct >= 0 ? '+' : ''}${nf(cm.diffPct, 1)}%</td></tr>`;
+  });
+  html += `</tbody></table></div>`;
+  // 30 s window
+  const conf = runs.map(r => ({r, p: r.phases.find(p => p.name.startsWith('confirm:'))})).filter(x => x.p);
+  if (conf.length) {
+    const rate = conf[0].p.rate;
+    html += `<h3>Janela de 30 s a ${nf(rate)} op/s (ordem Java, Go, Go, Java)</h3><div class="tbl"><table><thead><tr><th>Processo</th><th>p50</th><th>p95</th><th>p99</th><th>máx</th><th>≥ 100 ms</th><th>vazão concluída</th><th>µs CPU app/op</th><th>µs CPU PG/op</th><th>RSS pico</th><th>Resultado</th></tr></thead><tbody>`;
+    conf.forEach(({r, p}) => { const ok = p.errors === 0 && p.p99_us < state.p99 * 1000 && p.ops_per_s >= 0.99 * rate; html += `<tr><td>${pill(r.lang)} #${r.pair}</td><td>${ms(p.p50_us)}</td><td>${ms(p.p95_us)}</td><td>${ms(p.p99_us)}</td><td>${ms(p.max_us)}</td><td>${nf(p.slow_ge_100ms)}</td><td>${nf(p.ops_per_s / rate * 100, 2)}%</td><td>${nf(p.ext.app_cpu_s / p.ops * 1e6, 1)}</td><td>${nf(p.ext.pg_cpu_s / p.ops * 1e6, 1)}</td><td>${nf(p.ext.app_rss_peak / 2 ** 20)} MiB</td><td>${chip(ok)}</td></tr>`; });
+    const confirmed = LANGS.map(l => conf.filter(x => x.r.lang === l).every(({p}) => p.errors === 0 && p.p99_us < state.p99 * 1000 && p.ops_per_s >= 0.99 * rate));
+    html += `</tbody></table></div><p><b>Degrau de ${nf(rate)} op/s confirmado em 30 s:</b> ${pill('java')} ${chip(confirmed[0])} &nbsp; ${pill('go')} ${chip(confirmed[1])}. A confirmação exige as duas repetições aprovadas por pilha.</p>`;
+  } else html += `<div class="warnbox">Janela de 30 s não executada (nenhuma taxa comum aprovada na triagem).</div>`;
+  el.innerHTML = html; bindTips(el);
+}
+// ---------- cost model ----------
+function smallestTask(vcpuNeeded, gbNeeded) {
+  const pr = D.prices.fargate_arm64; let best = null;
+  pr.task_sizes.forEach(t => t.gb.forEach(gb => { if (t.vcpu >= vcpuNeeded && gb >= gbNeeded) { const price = t.vcpu * pr.vcpu_hour + gb * pr.gb_hour; if (!best || price < best.price) best = {vcpu: t.vcpu, gb, price}; } }));
+  return best;
+}
+function smallestDb(vcpuNeeded) {
+  const r = D.prices.rds_postgresql_single_az; const cls = r.classes.find(c => c.vcpu >= vcpuNeeded) || null;
+  if (!cls) return null;
+  return {cls, hour: cls.hour + r.storage_gb * r.gp3_gb_month / r.hours_per_month, storageHour: r.storage_gb * r.gp3_gb_month / r.hours_per_month};
+}
+function costFrom(cpuPerOp, rssMax, pgPerOp, rate) {
+  const out = {};
+  LANGS.forEach(l => { const vc = cpuPerOp(l) * rate * state.factor / state.occ; const gb = rssMax(l) / 2 ** 30 / state.occ; out[l] = {cpuPerOp: cpuPerOp(l), vcpuNeeded: vc, gbNeeded: gb, task: smallestTask(vc, gb), pgPerOp: pgPerOp(l)}; });
+  const dbNeeded = Math.max(out.java.pgPerOp, out.go.pgPerOp) * rate * state.factor / state.occ;
+  const db = smallestDb(dbNeeded); if (!db || !out.java.task || !out.go.task) return null;
+  LANGS.forEach(l => { const hourly = out[l].task.price + db.hour; out[l].perMillion = 1e6 * hourly / (3600 * rate * state.avgFrac); out[l].taskPerMillion = 1e6 * out[l].task.price / (3600 * rate * state.avgFrac); out[l].dbShare = db.hour / hourly; out[l].hourly = hourly; });
+  return {...out, db: {...db, vcpuNeeded: dbNeeded}, diffPct: (out.go.perMillion / out.java.perMillion - 1) * 100, taskDiffPct: (out.go.task.price / out.java.task.price - 1) * 100, rate};
+}
+function costModel(sc, rate) {
+  if (!(approvedRate(sc, 'java', rate) && approvedRate(sc, 'go', rate))) return null;
+  const n = 'open:' + rate;
+  return costFrom(l => med(vals(sc, l, n, p => p.ext.app_cpu_s / p.ops)), l => Math.max(...vals(sc, l, n, p => p.ext.app_rss_peak)), l => med(vals(sc, l, n, p => p.ext.pg_cpu_s / p.ops)), rate);
+}
+function renderCost(sc) {
+  const pr = D.prices;
+  document.getElementById('custo-lead').textContent = `Tarifas sob demanda de ${pr.region}, coletadas em ${pr.collected_at} da API pública de preços da AWS (Fargate ARM64: US$ ${pr.fargate_arm64.vcpu_hour}/vCPU·h e US$ ${pr.fargate_arm64.gb_hour}/GB·h; RDS PostgreSQL db.m7g Single-AZ: db.m7g.large US$ ${pr.rds_postgresql_single_az.classes[0].hour}/h ... db.m7g.16xlarge US$ ${pr.rds_postgresql_single_az.classes[6].hour}/h; gp3 US$ ${pr.rds_postgresql_single_az.gp3_gb_month}/GB·mês). Cenário: pico = taxa aprovada, média = ${nf(state.avgFrac * 100)}% do pico, capacidade mantida provisionada.`;
+  const el = document.getElementById('custo-body');
+  let html = '';
+  const approvedBoth = STEPS.filter(r => approvedRate(sc, 'java', r) && approvedRate(sc, 'go', r));
+  if (!approvedBoth.length) { el.innerHTML = `<div class="warnbox">Nenhuma taxa aberta foi aprovada pelas duas pilhas com p99 &lt; ${nf(state.p99)} ms nesta escala; o protocolo não permite calcular custo para taxas reprovadas.</div>`; return; }
+  html += `<h3>Dimensionamento e custo por taxa aprovada pelas duas pilhas (fator ${nf(state.factor, 1)}, ocupação ${nf(state.occ * 100)}%)</h3><div class="tbl"><table><thead><tr><th>Pico (op/s)</th><th>Pilha</th><th>µs CPU/op (mediana)</th><th>vCPU necessária</th><th>RSS máx (MiB)</th><th>Tarefa Fargate</th><th>US$/h tarefa</th><th>RDS (maior CPU de banco)</th><th>US$/h RDS+gp3</th><th>US$/h total</th><th>US$/milhão</th><th>Banco no total</th><th>Diferença (base Java)</th></tr></thead><tbody>`;
+  approvedBoth.forEach(rate => { const cm = costModel(sc, rate); if (!cm) { html += `<tr><td>${nf(rate)}</td><td colspan="13" class="muted">sem combinação tarifada que atenda</td></tr>`; return; } LANGS.forEach((l, i) => { const c = cm[l]; html += `<tr><td>${i === 0 ? nf(rate) : ''}</td><td>${pill(l)}</td><td>${nf(c.cpuPerOp * 1e6, 1)}</td><td>${nf(c.vcpuNeeded, 3)}</td><td>${nf(c.gbNeeded * state.occ * 1024)}</td><td>${c.task.vcpu} vCPU / ${c.task.gb} GB</td><td>${nf(c.task.price, 4)}</td><td>${i === 0 ? `${cm.db.cls.class} (${nf(cm.db.vcpuNeeded, 2)} vCPU → ${cm.db.cls.vcpu})` : ''}</td><td>${nf(cm.db.hour, 4)}</td><td>${nf(c.hourly, 4)}</td><td><b>${nf(c.perMillion, 3)}</b></td><td>${nf(c.dbShare * 100, 1)}%</td><td>${i === 1 ? `<b>${cm.diffPct >= 0 ? '+' : ''}${nf(cm.diffPct, 2)}%</b> (tarefa isolada: ${cm.taskDiffPct >= 0 ? '+' : ''}${nf(cm.taskDiffPct, 1)}%)` : ''}</td></tr>`; }); });
+  html += `</tbody></table></div>`;
+  // sensitivity on factor and occupancy at the standard 10k scenario (or lowest approved)
+  const base = approvedBoth.includes(10000) ? 10000 : approvedBoth[0];
+  const saved = {factor: state.factor, occ: state.occ};
+  html += `<h3>Sensibilidade a ${nf(base)} op/s: fator de conversão CPU local → vCPU e ocupação alvo</h3><div class="tbl"><table><thead><tr><th>Fator</th><th>Ocupação</th><th>Tarefa Java</th><th>Tarefa Go</th><th>RDS</th><th>US$/milhão Java</th><th>US$/milhão Go</th><th>Diferença total</th><th>Diferença só tarefa</th><th>Banco no total (Java)</th></tr></thead><tbody>`;
+  [1, 1.5, 2, 3, 4].forEach(f => [0.5, 0.7, 0.85].forEach(o => { state.factor = f; state.occ = o; const cm = costModel(sc, base); if (!cm) { html += `<tr><td>${nf(f, 1)}</td><td>${nf(o * 100)}%</td><td colspan="8" class="muted">sem combinação tarifada</td></tr>`; return; } html += `<tr><td>${nf(f, 1)}</td><td>${nf(o * 100)}%</td><td>${cm.java.task.vcpu} vCPU / ${cm.java.task.gb} GB</td><td>${cm.go.task.vcpu} vCPU / ${cm.go.task.gb} GB</td><td>${cm.db.cls.class}</td><td>${nf(cm.java.perMillion, 3)}</td><td>${nf(cm.go.perMillion, 3)}</td><td>${cm.diffPct >= 0 ? '+' : ''}${nf(cm.diffPct, 2)}%</td><td>${cm.taskDiffPct >= 0 ? '+' : ''}${nf(cm.taskDiffPct, 1)}%</td><td>${nf(cm.java.dbShare * 100, 1)}%</td></tr>`; }));
+  state.factor = saved.factor; state.occ = saved.occ;
+  html += `</tbody></table></div>`;
+  // per pair
+  html += `<h3>Variação por par a ${nf(base)} op/s (cada rodada dimensionada sozinha)</h3><div class="tbl"><table><thead><tr><th>Par</th><th>Pilha</th><th>µs CPU app/op</th><th>µs CPU PG/op</th><th>RSS (MiB)</th><th>Tarefa</th><th>US$/milhão (RDS pela própria rodada)</th></tr></thead><tbody>`;
+  [1, 2, 3, 4].forEach(pair => LANGS.forEach(l => { const r = refRuns(sc, l).find(x => x.pair === pair); const p = r && ph(r, 'open:' + base); if (!p) return; const pg = p.ext.pg_cpu_s / p.ops; const cm = costFrom(() => p.ext.app_cpu_s / p.ops, () => p.ext.app_rss_peak, () => pg, base); html += `<tr><td>${pair}</td><td>${pill(l)}</td><td>${nf(p.ext.app_cpu_s / p.ops * 1e6, 1)}</td><td>${nf(pg * 1e6, 1)}</td><td>${nf(p.ext.app_rss_peak / 2 ** 20)}</td><td>${cm ? cm[l].task.vcpu + ' vCPU / ' + cm[l].task.gb + ' GB' : '–'}</td><td>${cm ? nf(cm[l].perMillion, 3) : '–'}</td></tr>`; }));
+  html += `</tbody></table></div><p class="small">Arredondamento das reservas: a menor tarefa Fargate ARM64 tem 0,25 vCPU e 0,5 GB; com ocupação de 70% e fator 1, uma pilha só sobe de degrau quando a CPU mediana por operação × pico ultrapassa 0,175 vCPU, ou o RSS ultrapassa 350 MiB. A classe db.m7g.large (2 vCPU) é o piso comum do banco. Essas quantizações explicam por que pequenas diferenças de CPU não aparecem no preço e por que a diferença pode saltar quando um limite é cruzado.</p>`;
+  el.innerHTML = html;
+}
+// ---------- analysis ----------
+function renderAnalysis() {
+  const el = document.getElementById('analise');
+  let html = '';
+  const sign = v => (v >= 0 ? '+' : '') + nf(v, 1) + '%';
+  D.analysis.forEach(b => {
+    const sc = b.scale;
+    const cj = highestNoGap(approvedList(sc, 'java')), cg = highestNoGap(approvedList(sc, 'go')), c = commonRate(sc);
+    const cm = c ? costModel(sc, c) : null, cm10 = costModel(sc, 10000);
+    html += `<h3>${b.label}</h3><ul>`;
+    html += `<li><b>Importação.</b> Mediana Java ${nf(b.import_s[0], 2)} s, Go ${nf(b.import_s[1], 2)} s (Go ${sign(b.import_pct)} no tempo; ${Math.abs(b.import_pct) < 5 ? 'inconclusivo' : b.import_pct < 0 ? 'Go mais rápido' : 'Java mais rápido'}).</li>`;
+    html += `<li><b>Misto com 4 conexões.</b> ${nf(b.mixed_ops[0])} contra ${nf(b.mixed_ops[1])} op/s (Go ${sign(b.mixed_pct)}); p99 ${ms(b.mixed_p99[0])} contra ${ms(b.mixed_p99[1])} ms (Go ${sign(b.p99_mixed_pct)} no p99). ${Math.abs(b.mixed_pct) < 5 ? 'Em vazão a diferença está dentro da faixa inconclusiva.' : ''}</li>`;
+    html += `<li><b>Malha fechada.</b> Melhor degrau: Java ${nf(b.best.java[0])} op/s com ${b.best.java[1]} sessões; Go ${nf(b.best.go[0])} op/s com ${b.best.go[1]} sessões (sem aplicar o limite de p99).</li>`;
+    html += `<li><b>Malha aberta.</b> Com p99 &lt; ${nf(state.p99)} ms: Java aprova até ${cj ? nf(cj) : 'nenhuma taxa'}, Go até ${cg ? nf(cg) : 'nenhuma taxa'} op/s; degrau comum ${c ? nf(c) : 'inexistente'}. Com o limite original de 100 ms: Java ${b.approved.java.length ? b.approved.java.map(r => nf(r)).join(', ') : 'nenhuma'}; Go ${b.approved.go.length ? b.approved.go.map(r => nf(r)).join(', ') : 'nenhuma'}.</li>`;
+    html += `<li><b>Recursos.</b> A 10 mil op/s o Go gastou ${sign(b.cpu_pct)} de CPU de aplicação por operação em relação ao Java e teve pico de RSS de ${nf(b.rss[1])} MiB contra ${nf(b.rss[0])} MiB da JVM.</li>`;
+    if (cm10) html += `<li><b>Custo a 10 mil op/s.</b> US$ ${nf(cm10.java.perMillion, 3)} (Java) contra US$ ${nf(cm10.go.perMillion, 3)} (Go) por milhão, diferença ${sign(cm10.diffPct)} com base no Java; o banco representa ${nf(cm10.java.dbShare * 100)}% do custo da pilha Java. Tarefas: Java ${cm10.java.task.vcpu} vCPU/${cm10.java.task.gb} GB, Go ${cm10.go.task.vcpu} vCPU/${cm10.go.task.gb} GB, RDS ${cm10.db.cls.class}.</li>`;
+    if (cm && c !== 10000) html += `<li><b>Custo no maior degrau comum (${nf(c)} op/s).</b> US$ ${nf(cm.java.perMillion, 3)} contra US$ ${nf(cm.go.perMillion, 3)} por milhão (${sign(cm.diffPct)}); RDS ${cm.db.cls.class}.</li>`;
+    html += `</ul>`;
+  });
+  html += D.conclusion || '';
+  el.innerHTML = html;
+}
+function renderEnv() {
+  const e = D.env;
+  const rows = [['Processador', `${e.cpu_brand} · ${e.cpu_physical} núcleos físicos / ${e.cpu_logical} lógicos (${e.cpu_performance_cores} desempenho + ${e.cpu_efficiency_cores} eficiência)`], ['Memória', `${nf(e.ram_bytes / 2 ** 30, 1)} GiB instalados · ${nf(e.ram_free_bytes / 2 ** 30, 2)} GiB livres · ${nf(e.ram_available_bytes / 2 ** 30, 2)} GiB disponíveis no início`], ['Disco', e.disk.replace(/\n/g, ' · ') + ' · ' + e.disk_free], ['Alimentação', e.power], ['Sistema', e.os], ['Java', e.java + ' · ' + e.jdbc + ' · ' + e.java_flags + ' · ' + e.jdbc_url_options], ['Go', e.go + ' · ' + e.pgx + ' · ' + e.go_flags + ' · ' + e.pgx_options], ['PostgreSQL', e.postgres + ' · locale ' + e.pg_locale], ['Parâmetros do PostgreSQL', Object.entries(e.pg_settings).map(([k, v]) => `${k}=${v}`).join(' · ')], ['Ferramentas', 'Orquestrador Python 3.9 (libproc via ctypes para CPU/RSS por processo; ioreg para contadores de disco do host); sem frameworks, sem ORM, sem pool de terceiros'], ['Registro', e.timestamp]];
+  document.getElementById('env').innerHTML = `<table>${rows.map(r => `<tr><td style="white-space:normal;text-align:left"><b>${r[0]}</b></td><td style="white-space:normal;text-align:left">${esc(r[1])}</td></tr>`).join('')}</table>`;
+  document.getElementById('protocol').textContent = D.protocol;
+  document.getElementById('trace').textContent = `Consistência: ${D.consistency.phase_groups || 0} combinações de escala/fase comparadas entre linguagens e repetições, ${D.consistency.phase_groups_inconsistent || 0} divergentes; ${D.consistency.table_state_groups || 0} estados de tabela comparados por hash_record_extended, ${D.consistency.table_state_bad || 0} divergentes; execuções com erro: ${(D.consistency.runs_with_error || []).length}. Execuções incluídas: ${D.runs.map(r => r.label).join(', ')}. Cada número da página é recalculado em JavaScript a partir do JSON embutido (botão "Baixar evidências"), que contém por fase: latências agregadas (média, máximo, p50/p95/p99, contagem ≥ 100 ms, histograma), soma de assinaturas, linhas, WAL, blocos, CPU da aplicação e do PostgreSQL, RSS e contadores de disco, além das validações de estado (hash_record_extended das tabelas, reconciliação e testes negativos).`;
+}
+// ---------- exports ----------
+function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; a.click(); }
+document.getElementById('dlJson').onclick = () => download('evidencias-benchmark.json', JSON.stringify(D, null, 1), 'application/json');
+document.getElementById('dlCsv').onclick = () => {
+  const cols = ['label', 'lang', 'scale', 'kind', 'pair', 'phase', 'workers', 'ops', 'rows', 'errors', 'hash_sum', 'elapsed_ns', 'ops_per_s', 'mean_us', 'max_us', 'p50_us', 'p95_us', 'p99_us', 'slow_ge_100ms', 'rate', 'late_dispatch', 'wal_bytes', 'blks_read', 'blks_hit', 'app_cpu_s', 'pg_cpu_s', 'app_rss_peak', 'disk_read_bytes', 'disk_write_bytes', 'disk_read_ops', 'disk_write_ops', 'wall_s'];
+  const lines = [cols.join(';')];
+  D.runs.forEach(r => r.phases.forEach(p => lines.push(cols.map(c => { if (c in r && c !== 'rate') return r[c]; if (c === 'phase') return p.name; if (c in p) return p[c]; return p.ext ? p.ext[c] : ''; }).join(';'))));
+  download('fases-benchmark.csv', lines.join('\n'), 'text/csv');
+};
+document.querySelectorAll('button[data-table]').forEach(b => b.onclick = () => { const t = document.getElementById(b.dataset.table); t.classList.toggle('hidden'); b.textContent = t.classList.contains('hidden') ? 'Tabela' : 'Ocultar tabela'; });
+// ---------- controls ----------
+const sel = document.getElementById('scale');
+scales.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = scaleLabel(s); sel.appendChild(o); });
+state.scale = scales[scales.length - 1]; sel.value = state.scale;
+sel.onchange = () => { state.scale = +sel.value; render(); };
+document.getElementById('p99').oninput = e => { const v = +e.target.value; if (v > 0) { state.p99 = v; render(); } };
+document.getElementById('factor').oninput = e => { const v = +e.target.value; if (v > 0) { state.factor = v; render(); } };
+document.getElementById('occ').oninput = e => { const v = +e.target.value; if (v > 0 && v <= 1) { state.occ = v; render(); } };
+render();
+</script>
+</body>
+</html>

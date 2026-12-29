@@ -1,0 +1,1117 @@
+{
+ "timestamp": "2026-12-29T12:03:39.811083-03:00",
+ "cpu_brand": "Apple M3 Pro",
+ "cpu_physical": 11,
+ "cpu_logical": 11,
+ "cpu_performance_cores": 5,
+ "cpu_efficiency_cores": 6,
+ "ram_bytes": 19327352832,
+ "ram_free_bytes": 127631360,
+ "ram_available_bytes": 5783863296,
+ "disk": "Device Node: /dev/disk3s1s1\n File System Personality: APFS\n Protocol: Apple Fabric\n Solid State: Yes",
+ "disk_free": "/dev/disk3s1s1   460Gi    18Gi   273Gi     7%    487k  2.9G    0%   /",
+ "power": "Now drawing from 'AC Power'",
+ "os": "ProductName:\t\tmacOS ProductVersion:\t\t27.2.1 BuildVersion:\t\t26B131 arm64 27.2.0",
+ "java": "openjdk version \"27.0.1.1\" 2026-11-17 OpenJDK Runtime Environment Zulu27.30+201-CA (build 27.0.1.1+4) OpenJDK 64-Bit Server VM Zulu27.30+201-CA (build 27.0.1.1+4, mixed mode, sharing)",
+ "go": "go version go1.27.5 darwin/arm64",
+ "jdbc": "pgJDBC 42.7.15 (Maven Central postgresql-42.7.15.jar)",
+ "pgx": "github.com/jackc/pgx/v5 v5.14.1 // indirect",
+ "postgres": "PostgreSQL 17.12 (Homebrew) on aarch64-apple-darwin27.2.0, compiled by Apple clang version 21.0.0 (clang-2100.4.1.1), 64-bit",
+ "pg_settings": {
+  "shared_buffers": "512MB",
+  "fsync": "on",
+  "synchronous_commit": "on",
+  "full_page_writes": "on",
+  "autovacuum": "off",
+  "server_encoding": "UTF8",
+  "wal_sync_method": "open_datasync",
+  "max_wal_size": "1GB",
+  "checkpoint_timeout": "5min",
+  "work_mem": "4MB",
+  "effective_cache_size": "4GB",
+  "max_connections": "120",
+  "wal_buffers": "16MB",
+  "random_page_cost": "4"
+ },
+ "pg_locale": "C/C",
+ "pg_data_dir": "/Users/carlos/dev/GovsJavaBenchClaude/pgdata/cluster",
+ "java_flags": "java -cp <classes>:postgresql-42.7.15.jar Bench (no heap or GC flags; JVM defaults)",
+ "go_flags": "go build (default flags, CGO default); no GOGC/GOMAXPROCS override",
+ "jdbc_url_options": "currentSchema=workload&prepareThreshold=1 (server-side prepare on first execution, like pgx)",
+ "pgx_options": "pgx.Connect default (QueryExecModeCacheStatement = prepared statements), search_path=workload"
+}
+[run] ref_100000_p1_java: /Users/carlos/dev/GovsJavaBenchClaude/toolchain/jdk/Contents/Home/bin/java -cp /Users/carlos/dev/GovsJavaBenchClaude/toolchain/bench-java:/Users/carlos/dev/GovsJavaBenchClaude/toolchain/lib/postgresql-42.7.15.jar Bench --dsn jdbc:postgresql://127.0.0.1:54329/bench?user=bench&currentSchema=workload&prepareThreshold=1 --sqldir /Users/carlos/dev/GovsJavaBenchClaude/sql --scale 100000 --mode reference --rate 0 --out /Users/carlos/dev/GovsJavaBenchClaude/results/ref_100000_p1_java.app.json
+  [java] -> warm:import ops=20000 workers= rate=
+  [java] <- warm:import wall=0.16s appcpu=0.10s pgcpu=0.08s rss=81MiB
+  [java] -> warm:profile ops=4000 workers=4 rate=
+  [java] <- warm:profile wall=0.18s appcpu=0.44s pgcpu=0.20s rss=87MiB
+  [java] -> warm:portfolio ops=1200 workers=4 rate=
+  [java] <- warm:portfolio wall=0.08s appcpu=0.12s pgcpu=0.07s rss=100MiB
+  [java] -> warm:report ops=80 workers=4 rate=
+  [java] <- warm:report wall=0.05s appcpu=0.01s pgcpu=0.02s rss=101MiB
+  [java] -> warm:issue ops=600 workers=4 rate=
+  [java] <- warm:issue wall=0.07s appcpu=0.07s pgcpu=0.05s rss=102MiB
+  [java] -> warm:settle ops=600 workers=4 rate=
+  [java] <- warm:settle wall=0.08s appcpu=0.02s pgcpu=0.04s rss=102MiB
+  [java] -> warm:transfer ops=600 workers=4 rate=
+  [java] <- warm:transfer wall=0.14s appcpu=0.06s pgcpu=0.10s rss=103MiB
+  [java] -> warm:mixed ops=3000 workers=4 rate=
+  [java] <- warm:mixed wall=0.12s appcpu=0.13s pgcpu=0.14s rss=108MiB
+  [java] -> import ops=100000 workers= rate=
+  [java] <- import wall=0.67s appcpu=0.07s pgcpu=0.47s rss=120MiB
+  [java] -> profile ops=40000 workers=4 rate=
+  [java] <- profile wall=0.77s appcpu=1.41s pgcpu=1.37s rss=123MiB
+  [java] -> portfolio ops=12000 workers=4 rate=
+  [java] <- portfolio wall=0.28s appcpu=0.39s pgcpu=0.53s rss=123MiB
+  [java] -> report ops=800 workers=4 rate=
+  [java] <- report wall=0.08s appcpu=0.03s pgcpu=0.19s rss=123MiB
+  [java] -> issue ops=6000 workers=4 rate=
+  [java] <- issue wall=0.33s appcpu=0.16s pgcpu=0.33s rss=123MiB
+  [java] -> settle ops=6000 workers=4 rate=
+  [java] <- settle wall=0.20s appcpu=0.14s pgcpu=0.32s rss=123MiB
+  [java] -> transfer ops=6000 workers=4 rate=
+  [java] <- transfer wall=0.26s appcpu=0.13s pgcpu=0.49s rss=123MiB
+  [java] -> mixed ops=30000 workers=4 rate=
+  [java] <- mixed wall=0.68s appcpu=0.72s pgcpu=1.14s rss=123MiB
+  [java] -> ramp:1 ops=30000 workers=1 rate=
+  [java] <- ramp:1 wall=2.04s appcpu=0.86s pgcpu=1.11s rss=128MiB
+  [java] -> ramp:4 ops=30000 workers=4 rate=
+  [java] <- ramp:4 wall=0.70s appcpu=0.75s pgcpu=1.14s rss=131MiB
+  [java] -> ramp:8 ops=30000 workers=8 rate=
+  [java] <- ramp:8 wall=0.54s appcpu=1.05s pgcpu=1.69s rss=131MiB
+  [java] -> ramp:16 ops=30000 workers=16 rate=
+  [java] <- ramp:16 wall=0.44s appcpu=1.25s pgcpu=1.96s rss=132MiB
+  [java] -> ramp:32 ops=30000 workers=32 rate=
+  [java] <- ramp:32 wall=0.44s appcpu=1.25s pgcpu=2.07s rss=134MiB
+  [java] -> ramp:64 ops=30000 workers=64 rate=
+  [java] <- ramp:64 wall=0.44s appcpu=1.28s pgcpu=2.18s rss=138MiB
+  [java] -> open:10000 ops=80000 workers=16 rate=10000
+  [java] <- open:10000 wall=8.04s appcpu=2.72s pgcpu=3.75s rss=133MiB
+  [java] -> open:25000 ops=50000 workers=16 rate=25000
+  [java] <- open:25000 wall=2.03s appcpu=1.44s pgcpu=2.03s rss=134MiB
+  [java] -> open:40000 ops=80000 workers=16 rate=40000
+  [java] <- open:40000 wall=2.03s appcpu=2.47s pgcpu=3.49s rss=134MiB
+  [java] -> open:55000 ops=110000 workers=16 rate=55000
+  [java] <- open:55000 wall=2.04s appcpu=4.33s pgcpu=5.63s rss=134MiB
+  [java] -> open:70000 ops=140000 workers=16 rate=70000
+  [java] <- open:70000 wall=2.04s appcpu=6.71s pgcpu=9.16s rss=134MiB
+  [java] -> open:90000 ops=180000 workers=16 rate=90000
+  [java] <- open:90000 wall=2.22s appcpu=7.84s pgcpu=11.82s rss=134MiB
+[ok] ref_100000_p1_java in 31s
+[run] ref_100000_p1_go: /Users/carlos/dev/GovsJavaBenchClaude/toolchain/bench-go --dsn postgres://bench@127.0.0.1:54329/bench?search_path=workload --sqldir /Users/carlos/dev/GovsJavaBenchClaude/sql --scale 100000 --mode reference --rate 0 --out /Users/carlos/dev/GovsJavaBenchClaude/results/ref_100000_p1_go.app.json
+  [go] -> warm:import ops=20000 workers= rate=
+  [go] <- warm:import wall=0.12s appcpu=0.03s pgcpu=0.09s rss=17MiB
+  [go] -> warm:profile ops=4000 workers=4 rate=
+  [go] <- warm:profile wall=0.14s appcpu=0.20s pgcpu=0.18s rss=19MiB
+  [go] -> warm:portfolio ops=1200 workers=4 rate=
+  [go] <- warm:portfolio wall=0.06s appcpu=0.06s pgcpu=0.07s rss=20MiB
+  [go] -> warm:report ops=80 workers=4 rate=
+  [go] <- warm:report wall=0.04s appcpu=0.01s pgcpu=0.02s rss=20MiB
+  [go] -> warm:issue ops=600 workers=4 rate=
+  [go] <- warm:issue wall=0.05s appcpu=0.03s pgcpu=0.04s rss=20MiB
+  [go] -> warm:settle ops=600 workers=4 rate=
+  [go] <- warm:settle wall=0.05s appcpu=0.03s pgcpu=0.04s rss=20MiB
+  [go] -> warm:transfer ops=600 workers=4 rate=
+  [go] <- warm:transfer wall=0.06s appcpu=0.03s pgcpu=0.07s rss=20MiB
+  [go] -> warm:mixed ops=3000 workers=4 rate=
+  [go] <- warm:mixed wall=0.14s appcpu=0.15s pgcpu=0.19s rss=20MiB
+  [go] -> import ops=100000 workers= rate=
+  [go] <- import wall=0.58s appcpu=0.14s pgcpu=0.47s rss=20MiB
+  [go] -> profile ops=40000 workers=4 rate=
+  [go] <- profile wall=0.73s appcpu=1.46s pgcpu=1.28s rss=22MiB
+  [go] -> portfolio ops=12000 workers=4 rate=
+  [go] <- portfolio wall=0.30s appcpu=0.48s pgcpu=0.54s rss=22MiB
+  [go] -> report ops=800 workers=4 rate=
+  [go] <- report wall=0.09s appcpu=0.04s pgcpu=0.19s rss=22MiB
+  [go] -> issue ops=6000 workers=4 rate=
+  [go] <- issue wall=0.19s appcpu=0.19s pgcpu=0.31s rss=22MiB
+  [go] -> settle ops=6000 workers=4 rate=
+  [go] <- settle wall=0.20s appcpu=0.19s pgcpu=0.33s rss=22MiB
+  [go] -> transfer ops=6000 workers=4 rate=
+  [go] <- transfer wall=0.26s appcpu=0.20s pgcpu=0.50s rss=22MiB
+  [go] -> mixed ops=30000 workers=4 rate=
+  [go] <- mixed wall=0.73s appcpu=0.98s pgcpu=1.19s rss=22MiB
+  [go] -> ramp:1 ops=30000 workers=1 rate=
+  [go] <- ramp:1 wall=2.04s appcpu=0.96s pgcpu=1.10s rss=27MiB
+  [go] -> ramp:4 ops=30000 workers=4 rate=
+  [go] <- ramp:4 wall=0.75s appcpu=1.00s pgcpu=1.21s rss=28MiB
+  [go] -> ramp:8 ops=30000 workers=8 rate=
+  [go] <- ramp:8 wall=0.55s appcpu=1.27s pgcpu=1.71s rss=29MiB
+  [go] -> ramp:16 ops=30000 workers=16 rate=
+  [go] <- ramp:16 wall=0.43s appcpu=1.37s pgcpu=1.88s rss=30MiB
+  [go] -> ramp:32 ops=30000 workers=32 rate=
+  [go] <- ramp:32 wall=0.41s appcpu=1.30s pgcpu=1.95s rss=33MiB
+  [go] -> ramp:64 ops=30000 workers=64 rate=
+  [go] <- ramp:64 wall=0.41s appcpu=1.31s pgcpu=2.04s rss=38MiB
+  [go] -> open:10000 ops=80000 workers=16 rate=10000
+  [go] <- open:10000 wall=8.04s appcpu=3.05s pgcpu=3.28s rss=38MiB
+  [go] -> open:25000 ops=50000 workers=16 rate=25000
+  [go] <- open:25000 wall=2.03s appcpu=1.73s pgcpu=2.14s rss=38MiB
+  [go] -> open:40000 ops=80000 workers=16 rate=40000
+  [go] <- open:40000 wall=2.03s appcpu=2.77s pgcpu=3.53s rss=38MiB
+  [go] -> open:55000 ops=110000 workers=16 rate=55000
+  [go] <- open:55000 wall=2.03s appcpu=5.15s pgcpu=6.69s rss=38MiB
+  [go] -> open:70000 ops=140000 workers=16 rate=70000
+  [go] <- open:70000 wall=2.03s appcpu=7.17s pgcpu=9.01s rss=39MiB
+  [go] -> open:90000 ops=180000 workers=16 rate=90000
+  [go] <- open:90000 wall=2.16s appcpu=8.80s pgcpu=10.80s rss=40MiB
+[ok] ref_100000_p1_go in 30s
+[run] ref_100000_p2_go: /Users/carlos/dev/GovsJavaBenchClaude/toolchain/bench-go --dsn postgres://bench@127.0.0.1:54329/bench?search_path=workload --sqldir /Users/carlos/dev/GovsJavaBenchClaude/sql --scale 100000 --mode reference --rate 0 --out /Users/carlos/dev/GovsJavaBenchClaude/results/ref_100000_p2_go.app.json
+  [go] -> warm:import ops=20000 workers= rate=
+  [go] <- warm:import wall=0.11s appcpu=0.03s pgcpu=0.08s rss=17MiB
+  [go] -> warm:profile ops=4000 workers=4 rate=
+  [go] <- warm:profile wall=0.12s appcpu=0.19s pgcpu=0.16s rss=19MiB
+  [go] -> warm:portfolio ops=1200 workers=4 rate=
+  [go] <- warm:portfolio wall=0.06s appcpu=0.06s pgcpu=0.06s rss=19MiB
+  [go] -> warm:report ops=80 workers=4 rate=
+  [go] <- warm:report wall=0.04s appcpu=0.01s pgcpu=0.02s rss=20MiB
+  [go] -> warm:issue ops=600 workers=4 rate=
+  [go] <- warm:issue wall=0.06s appcpu=0.04s pgcpu=0.06s rss=20MiB
+  [go] -> warm:settle ops=600 workers=4 rate=
+  [go] <- warm:settle wall=0.07s appcpu=0.03s pgcpu=0.06s rss=20MiB
+  [go] -> warm:transfer ops=600 workers=4 rate=
+  [go] <- warm:transfer wall=0.05s appcpu=0.02s pgcpu=0.06s rss=20MiB
+  [go] -> warm:mixed ops=3000 workers=4 rate=
+  [go] <- warm:mixed wall=0.11s appcpu=0.10s pgcpu=0.12s rss=20MiB
+  [go] -> import ops=100000 workers= rate=
+  [go] <- import wall=0.58s appcpu=0.14s pgcpu=0.48s rss=20MiB
+  [go] -> profile ops=40000 workers=4 rate=
+  [go] <- profile wall=0.72s appcpu=1.45s pgcpu=1.26s rss=21MiB
+  [go] -> portfolio ops=12000 workers=4 rate=
+  [go] <- portfolio wall=0.29s appcpu=0.48s pgcpu=0.54s rss=22MiB
+  [go] -> report ops=800 workers=4 rate=
+  [go] <- report wall=0.09s appcpu=0.04s pgcpu=0.19s rss=22MiB
+  [go] -> issue ops=6000 workers=4 rate=
+  [go] <- issue wall=0.25s appcpu=0.19s pgcpu=0.31s rss=22MiB
+  [go] -> settle ops=6000 workers=4 rate=
+  [go] <- settle wall=0.20s appcpu=0.19s pgcpu=0.33s rss=22MiB
+  [go] -> transfer ops=6000 workers=4 rate=
+  [go] <- transfer wall=0.25s appcpu=0.20s pgcpu=0.50s rss=22MiB
+  [go] -> mixed ops=30000 workers=4 rate=
+  [go] <- mixed wall=0.70s appcpu=0.95s pgcpu=1.16s rss=22MiB
+  [go] -> ramp:1 ops=30000 workers=1 rate=
+  [go] <- ramp:1 wall=2.01s appcpu=0.97s pgcpu=1.10s rss=27MiB
+  [go] -> ramp:4 ops=30000 workers=4 rate=
+  [go] <- ramp:4 wall=0.74s appcpu=0.98s pgcpu=1.22s rss=29MiB
+  [go] -> ramp:8 ops=30000 workers=8 rate=
+  [go] <- ramp:8 wall=0.56s appcpu=1.25s pgcpu=1.74s rss=29MiB
+  [go] -> ramp:16 ops=30000 workers=16 rate=
+  [go] <- ramp:16 wall=0.48s appcpu=1.29s pgcpu=1.96s rss=29MiB
+  [go] -> ramp:32 ops=30000 workers=32 rate=
+  [go] <- ramp:32 wall=0.44s appcpu=1.18s pgcpu=2.04s rss=36MiB
+  [go] -> ramp:64 ops=30000 workers=64 rate=
+  [go] <- ramp:64 wall=0.44s appcpu=1.15s pgcpu=2.26s rss=40MiB
+  [go] -> open:10000 ops=80000 workers=16 rate=10000
+  [go] <- open:10000 wall=8.03s appcpu=3.18s pgcpu=3.46s rss=40MiB
+  [go] -> open:25000 ops=50000 workers=16 rate=25000
+  [go] <- open:25000 wall=2.03s appcpu=1.68s pgcpu=2.01s rss=40MiB
+  [go] -> open:40000 ops=80000 workers=16 rate=40000
+  [go] <- open:40000 wall=2.04s appcpu=2.81s pgcpu=3.49s rss=40MiB
+  [go] -> open:55000 ops=110000 workers=16 rate=55000
+  [go] <- open:55000 wall=2.03s appcpu=5.22s pgcpu=6.85s rss=40MiB
+  [go] -> open:70000 ops=140000 workers=16 rate=70000
+  [go] <- open:70000 wall=2.04s appcpu=7.23s pgcpu=8.92s rss=40MiB
+  [go] -> open:90000 ops=180000 workers=16 rate=90000
+  [go] <- open:90000 wall=2.21s appcpu=8.75s pgcpu=10.93s rss=40MiB
+[ok] ref_100000_p2_go in 30s
+[run] ref_100000_p2_java: /Users/carlos/dev/GovsJavaBenchClaude/toolchain/jdk/Contents/Home/bin/java -cp /Users/carlos/dev/GovsJavaBenchClaude/toolchain/bench-java:/Users/carlos/dev/GovsJavaBenchClaude/toolchain/lib/postgresql-42.7.15.jar Bench --dsn jdbc:postgresql://127.0.0.1:54329/bench?user=bench&currentSchema=workload&prepareThreshold=1 --sqldir /Users/carlos/dev/GovsJavaBenchClaude/sql --scale 100000 --mode reference --rate 0 --out /Users/carlos/dev/GovsJavaBenchClaude/results/ref_100000_p2_java.app.json
+  [java] -> warm:import ops=20000 workers= rate=
+  [java] <- warm:import wall=0.13s appcpu=0.10s pgcpu=0.08s rss=84MiB
+  [java] -> warm:profile ops=4000 workers=4 rate=
+  [java] <- warm:profile wall=0.16s appcpu=0.36s pgcpu=0.16s rss=93MiB
+  [java] -> warm:portfolio ops=1200 workers=4 rate=
+  [java] <- warm:portfolio wall=0.08s appcpu=0.12s pgcpu=0.07s rss=99MiB
+  [java] -> warm:report ops=80 workers=4 rate=
+  [java] <- warm:report wall=0.05s appcpu=0.01s pgcpu=0.02s rss=102MiB
+  [java] -> warm:issue ops=600 workers=4 rate=
+  [java] <- warm:issue wall=0.08s appcpu=0.07s pgcpu=0.04s rss=102MiB
+  [java] -> warm:settle ops=600 workers=4 rate=
+  [java] <- warm:settle wall=0.06s appcpu=0.02s pgcpu=0.04s rss=103MiB
+  [java] -> warm:transfer ops=600 workers=4 rate=
+  [java] <- warm:transfer wall=0.08s appcpu=0.04s pgcpu=0.06s rss=104MiB
+  [java] -> warm:mixed ops=3000 workers=4 rate=
+  [java] <- warm:mixed wall=0.13s appcpu=0.10s pgcpu=0.12s rss=109MiB
+  [java] -> import ops=100000 workers= rate=
+  [java] <- import wall=0.66s appcpu=0.07s pgcpu=0.47s rss=121MiB
+  [java] -> profile ops=40000 workers=4 rate=
+  [java] <- profile wall=0.72s appcpu=1.33s pgcpu=1.27s rss=123MiB
+  [java] -> portfolio ops=12000 workers=4 rate=
+  [java] <- portfolio wall=0.30s appcpu=0.41s pgcpu=0.54s rss=123MiB
+  [java] -> report ops=800 workers=4 rate=
+  [java] <- report wall=0.09s appcpu=0.03s pgcpu=0.20s rss=123MiB
+  [java] -> issue ops=6000 workers=4 rate=
+  [java] <- issue wall=0.20s appcpu=0.14s pgcpu=0.30s rss=123MiB
+  [java] -> settle ops=6000 workers=4 rate=
+  [java] <- settle wall=0.21s appcpu=0.13s pgcpu=0.32s rss=124MiB
+  [java] -> transfer ops=6000 workers=4 rate=
+  [java] <- transfer wall=0.26s appcpu=0.14s pgcpu=0.49s rss=124MiB
+  [java] -> mixed ops=30000 workers=4 rate=
+  [java] <- mixed wall=0.68s appcpu=0.71s pgcpu=1.12s rss=124MiB
+  [java] -> ramp:1 ops=30000 workers=1 rate=
+  [java] <- ramp:1 wall=1.98s appcpu=0.85s pgcpu=1.08s rss=129MiB
+  [java] -> ramp:4 ops=30000 workers=4 rate=
+  [java] <- ramp:4 wall=0.70s appcpu=0.79s pgcpu=1.17s rss=132MiB
+  [java] -> ramp:8 ops=30000 workers=8 rate=
+  [java] <- ramp:8 wall=0.50s appcpu=1.06s pgcpu=1.65s rss=133MiB
+  [java] -> ramp:16 ops=30000 workers=16 rate=
+  [java] <- ramp:16 wall=0.43s appcpu=1.28s pgcpu=1.99s rss=134MiB
+  [java] -> ramp:32 ops=30000 workers=32 rate=
+  [java] <- ramp:32 wall=0.41s appcpu=1.28s pgcpu=2.09s rss=136MiB
+  [java] -> ramp:64 ops=30000 workers=64 rate=
+  [java] <- ramp:64 wall=0.42s appcpu=1.31s pgcpu=2.22s rss=140MiB
+  [java] -> open:10000 ops=80000 workers=16 rate=10000
+  [java] <- open:10000 wall=8.04s appcpu=2.70s pgcpu=3.70s rss=135MiB
+  [java] -> open:25000 ops=50000 workers=16 rate=25000
+  [java] <- open:25000 wall=2.04s appcpu=1.43s pgcpu=2.01s rss=135MiB
+  [java] -> open:40000 ops=80000 workers=16 rate=40000
+  [java] <- open:40000 wall=2.03s appcpu=2.52s pgcpu=3.58s rss=136MiB
+  [java] -> open:55000 ops=110000 workers=16 rate=55000
+  [java] <- open:55000 wall=2.04s appcpu=4.46s pgcpu=6.05s rss=137MiB
+  [java] -> open:70000 ops=140000 workers=16 rate=70000
+  [java] <- open:70000 wall=2.04s appcpu=6.81s pgcpu=9.14s rss=137MiB
+  [java] -> open:90000 ops=180000 workers=16 rate=90000
+  [java] <- open:90000 wall=2.18s appcpu=7.99s pgcpu=12.22s rss=137MiB
+[ok] ref_100000_p2_java in 30s
+[run] ref_100000_p3_java: /Users/carlos/dev/GovsJavaBenchClaude/toolchain/jdk/Contents/Home/bin/java -cp /Users/carlos/dev/GovsJavaBenchClaude/toolchain/bench-java:/Users/carlos/dev/GovsJavaBenchClaude/toolchain/lib/postgresql-42.7.15.jar Bench --dsn jdbc:postgresql://127.0.0.1:54329/bench?user=bench&currentSchema=workload&prepareThreshold=1 --sqldir /Users/carlos/dev/GovsJavaBenchClaude/sql --scale 100000 --mode reference --rate 0 --out /Users/carlos/dev/GovsJavaBenchClaude/results/ref_100000_p3_java.app.json
+  [java] -> warm:import ops=20000 workers= rate=
+  [java] <- warm:import wall=0.11s appcpu=0.10s pgcpu=0.08s rss=86MiB
+  [java] -> warm:profile ops=4000 workers=4 rate=
+  [java] <- warm:profile wall=0.13s appcpu=0.32s pgcpu=0.14s rss=95MiB
+  [java] -> warm:portfolio ops=1200 workers=4 rate=
+  [java] <- warm:portfolio wall=0.06s appcpu=0.09s pgcpu=0.06s rss=101MiB
+  [java] -> warm:report ops=80 workers=4 rate=
+  [java] <- warm:report wall=0.03s appcpu=0.02s pgcpu=0.02s rss=104MiB
+  [java] -> warm:issue ops=600 workers=4 rate=
+  [java] <- warm:issue wall=0.05s appcpu=0.03s pgcpu=0.04s rss=104MiB
+  [java] -> warm:settle ops=600 workers=4 rate=
+  [java] <- warm:settle wall=0.05s appcpu=0.02s pgcpu=0.04s rss=105MiB
+  [java] -> warm:transfer ops=600 workers=4 rate=
+  [java] <- warm:transfer wall=0.05s appcpu=0.04s pgcpu=0.06s rss=106MiB
+  [java] -> warm:mixed ops=3000 workers=4 rate=
+  [java] <- warm:mixed wall=0.10s appcpu=0.11s pgcpu=0.12s rss=108MiB
+  [java] -> import ops=100000 workers= rate=
+  [java] <- import wall=0.55s appcpu=0.07s pgcpu=0.47s rss=120MiB
+  [java] -> profile ops=40000 workers=4 rate=
+  [java] <- profile wall=0.72s appcpu=1.32s pgcpu=1.27s rss=121MiB
+  [java] -> portfolio ops=12000 workers=4 rate=
+  [java] <- portfolio wall=0.28s appcpu=0.40s pgcpu=0.55s rss=121MiB
+  [java] -> report ops=800 workers=4 rate=
+  [java] <- report wall=0.08s appcpu=0.02s pgcpu=0.20s rss=121MiB
+  [java] -> issue ops=6000 workers=4 rate=
+  [java] <- issue wall=0.25s appcpu=0.13s pgcpu=0.30s rss=121MiB
+  [java] -> settle ops=6000 workers=4 rate=
+  [java] <- settle wall=0.18s appcpu=0.13s pgcpu=0.31s rss=121MiB
+  [java] -> transfer ops=6000 workers=4 rate=
+  [java] <- transfer wall=0.25s appcpu=0.14s pgcpu=0.48s rss=121MiB
+  [java] -> mixed ops=30000 workers=4 rate=
+  [java] <- mixed wall=0.68s appcpu=0.71s pgcpu=1.13s rss=121MiB
+  [java] -> ramp:1 ops=30000 workers=1 rate=
+  [java] <- ramp:1 wall=1.98s appcpu=0.83s pgcpu=1.08s rss=127MiB
+  [java] -> ramp:4 ops=30000 workers=4 rate=
+  [java] <- ramp:4 wall=0.70s appcpu=0.77s pgcpu=1.16s rss=130MiB
+  [java] -> ramp:8 ops=30000 workers=8 rate=
+  [java] <- ramp:8 wall=0.52s appcpu=1.07s pgcpu=1.69s rss=130MiB
+  [java] -> ramp:16 ops=30000 workers=16 rate=
+  [java] <- ramp:16 wall=0.45s appcpu=1.26s pgcpu=2.00s rss=131MiB
+  [java] -> ramp:32 ops=30000 workers=32 rate=
+  [java] <- ramp:32 wall=0.42s appcpu=1.25s pgcpu=2.01s rss=133MiB
+  [java] -> ramp:64 ops=30000 workers=64 rate=
+  [java] <- ramp:64 wall=0.44s appcpu=1.30s pgcpu=2.19s rss=137MiB
+  [java] -> open:10000 ops=80000 workers=16 rate=10000
+  [java] <- open:10000 wall=8.03s appcpu=2.74s pgcpu=3.82s rss=132MiB
+  [java] -> open:25000 ops=50000 workers=16 rate=25000
+  [java] <- open:25000 wall=2.03s appcpu=1.48s pgcpu=2.09s rss=133MiB
+  [java] -> open:40000 ops=80000 workers=16 rate=40000
+  [java] <- open:40000 wall=2.03s appcpu=2.34s pgcpu=3.36s rss=133MiB
+  [java] -> open:55000 ops=110000 workers=16 rate=55000
+  [java] <- open:55000 wall=2.04s appcpu=4.20s pgcpu=5.58s rss=133MiB
+  [java] -> open:70000 ops=140000 workers=16 rate=70000
+  [java] <- open:70000 wall=2.04s appcpu=6.42s pgcpu=9.48s rss=133MiB
+  [java] -> open:90000 ops=180000 workers=16 rate=90000
+  [java] <- open:90000 wall=2.19s appcpu=7.95s pgcpu=11.97s rss=133MiB
+[ok] ref_100000_p3_java in 30s
+[run] ref_100000_p3_go: /Users/carlos/dev/GovsJavaBenchClaude/toolchain/bench-go --dsn postgres://bench@127.0.0.1:54329/bench?search_path=workload --sqldir /Users/carlos/dev/GovsJavaBenchClaude/sql --scale 100000 --mode reference --rate 0 --out /Users/carlos/dev/GovsJavaBenchClaude/results/ref_100000_p3_go.app.json
+  [go] -> warm:import ops=20000 workers= rate=
+  [go] <- warm:import wall=0.13s appcpu=0.03s pgcpu=0.09s rss=17MiB
+  [go] -> warm:profile ops=4000 workers=4 rate=
+  [go] <- warm:profile wall=0.10s appcpu=0.15s pgcpu=0.13s rss=19MiB
+  [go] -> warm:portfolio ops=1200 workers=4 rate=
+  [go] <- warm:portfolio wall=0.06s appcpu=0.06s pgcpu=0.06s rss=19MiB
+  [go] -> warm:report ops=80 workers=4 rate=
+  [go] <- warm:report wall=0.03s appcpu=0.01s pgcpu=0.02s rss=19MiB
+  [go] -> warm:issue ops=600 workers=4 rate=
+  [go] <- warm:issue wall=0.06s appcpu=0.03s pgcpu=0.04s rss=19MiB
+  [go] -> warm:settle ops=600 workers=4 rate=
+  [go] <- warm:settle wall=0.05s appcpu=0.02s pgcpu=0.04s rss=19MiB
+  [go] -> warm:transfer ops=600 workers=4 rate=
+  [go] <- warm:transfer wall=0.05s appcpu=0.03s pgcpu=0.06s rss=19MiB
+  [go] -> warm:mixed ops=3000 workers=4 rate=
+  [go] <- warm:mixed wall=0.11s appcpu=0.11s pgcpu=0.13s rss=20MiB
+  [go] -> import ops=100000 workers= rate=
+  [go] <- import wall=0.58s appcpu=0.14s pgcpu=0.46s rss=21MiB
+  [go] -> profile ops=40000 workers=4 rate=
+  [go] <- profile wall=0.72s appcpu=1.43s pgcpu=1.26s rss=21MiB
+  [go] -> portfolio ops=12000 workers=4 rate=
+  [go] <- portfolio wall=0.29s appcpu=0.48s pgcpu=0.53s rss=21MiB
+  [go] -> report ops=800 workers=4 rate=
+  [go] <- report wall=0.10s appcpu=0.04s pgcpu=0.19s rss=21MiB
+  [go] -> issue ops=6000 workers=4 rate=
+  [go] <- issue wall=0.21s appcpu=0.20s pgcpu=0.31s rss=21MiB
+  [go] -> settle ops=6000 workers=4 rate=
+  [go] <- settle wall=0.20s appcpu=0.20s pgcpu=0.34s rss=21MiB
+  [go] -> transfer ops=6000 workers=4 rate=
+  [go] <- transfer wall=0.28s appcpu=0.21s pgcpu=0.51s rss=21MiB
+  [go] -> mixed ops=30000 workers=4 rate=
+  [go] <- mixed wall=0.73s appcpu=0.96s pgcpu=1.18s rss=21MiB
+  [go] -> ramp:1 ops=30000 workers=1 rate=
+  [go] <- ramp:1 wall=2.05s appcpu=0.97s pgcpu=1.10s rss=27MiB
+  [go] -> ramp:4 ops=30000 workers=4 rate=
+  [go] <- ramp:4 wall=0.74s appcpu=0.97s pgcpu=1.18s rss=28MiB
+  [go] -> ramp:8 ops=30000 workers=8 rate=
+  [go] <- ramp:8 wall=0.55s appcpu=1.22s pgcpu=1.67s rss=30MiB
+  [go] -> ramp:16 ops=30000 workers=16 rate=
+  [go] <- ramp:16 wall=0.45s appcpu=1.37s pgcpu=1.98s rss=30MiB
+  [go] -> ramp:32 ops=30000 workers=32 rate=
+  [go] <- ramp:32 wall=0.43s appcpu=1.30s pgcpu=2.01s rss=31MiB
+  [go] -> ramp:64 ops=30000 workers=64 rate=
+  [go] <- ramp:64 wall=0.41s appcpu=1.23s pgcpu=2.15s rss=38MiB
+  [go] -> open:10000 ops=80000 workers=16 rate=10000
+  [go] <- open:10000 wall=8.04s appcpu=2.98s pgcpu=3.17s rss=39MiB
+  [go] -> open:25000 ops=50000 workers=16 rate=25000
+  [go] <- open:25000 wall=2.03s appcpu=1.66s pgcpu=1.96s rss=39MiB
+  [go] -> open:40000 ops=80000 workers=16 rate=40000
+  [go] <- open:40000 wall=2.04s appcpu=2.84s pgcpu=3.49s rss=39MiB
+  [go] -> open:55000 ops=110000 workers=16 rate=55000
+  [go] <- open:55000 wall=2.03s appcpu=4.72s pgcpu=5.88s rss=39MiB
+  [go] -> open:70000 ops=140000 workers=16 rate=70000
+  [go] <- open:70000 wall=2.04s appcpu=7.35s pgcpu=8.94s rss=39MiB
+  [go] -> open:90000 ops=180000 workers=16 rate=90000
+  [go] <- open:90000 wall=2.12s appcpu=9.25s pgcpu=11.19s rss=41MiB
+[ok] ref_100000_p3_go in 30s
+[run] ref_100000_p4_go: /Users/carlos/dev/GovsJavaBenchClaude/toolchain/bench-go --dsn postgres://bench@127.0.0.1:54329/bench?search_path=workload --sqldir /Users/carlos/dev/GovsJavaBenchClaude/sql --scale 100000 --mode reference --rate 0 --out /Users/carlos/dev/GovsJavaBenchClaude/results/ref_100000_p4_go.app.json
+  [go] -> warm:import ops=20000 workers= rate=
+  [go] <- warm:import wall=0.11s appcpu=0.03s pgcpu=0.08s rss=17MiB
+  [go] -> warm:profile ops=4000 workers=4 rate=
+  [go] <- warm:profile wall=0.12s appcpu=0.19s pgcpu=0.17s rss=19MiB
+  [go] -> warm:portfolio ops=1200 workers=4 rate=
+  [go] <- warm:portfolio wall=0.06s appcpu=0.06s pgcpu=0.06s rss=19MiB
+  [go] -> warm:report ops=80 workers=4 rate=
+  [go] <- warm:report wall=0.04s appcpu=0.01s pgcpu=0.02s rss=19MiB
+  [go] -> warm:issue ops=600 workers=4 rate=
+  [go] <- warm:issue wall=0.05s appcpu=0.03s pgcpu=0.05s rss=19MiB
+  [go] -> warm:settle ops=600 workers=4 rate=
+  [go] <- warm:settle wall=0.05s appcpu=0.03s pgcpu=0.04s rss=19MiB
+  [go] -> warm:transfer ops=600 workers=4 rate=
+  [go] <- warm:transfer wall=0.06s appcpu=0.03s pgcpu=0.07s rss=19MiB
+  [go] -> warm:mixed ops=3000 workers=4 rate=
+  [go] <- warm:mixed wall=0.11s appcpu=0.12s pgcpu=0.14s rss=19MiB
+  [go] -> import ops=100000 workers= rate=
+  [go] <- import wall=0.53s appcpu=0.14s pgcpu=0.45s rss=20MiB
+  [go] -> profile ops=40000 workers=4 rate=
+  [go] <- profile wall=0.73s appcpu=1.48s pgcpu=1.26s rss=21MiB
+  [go] -> portfolio ops=12000 workers=4 rate=
+  [go] <- portfolio wall=0.29s appcpu=0.49s pgcpu=0.52s rss=22MiB
+  [go] -> report ops=800 workers=4 rate=
+  [go] <- report wall=0.09s appcpu=0.03s pgcpu=0.19s rss=22MiB
+  [go] -> issue ops=6000 workers=4 rate=
+  [go] <- issue wall=0.21s appcpu=0.20s pgcpu=0.32s rss=22MiB
+  [go] -> settle ops=6000 workers=4 rate=
+  [go] <- settle wall=0.20s appcpu=0.19s pgcpu=0.33s rss=22MiB
+  [go] -> transfer ops=6000 workers=4 rate=
+  [go] <- transfer wall=0.24s appcpu=0.20s pgcpu=0.50s rss=22MiB
+  [go] -> mixed ops=30000 workers=4 rate=
+  [go] <- mixed wall=0.77s appcpu=0.98s pgcpu=1.21s rss=22MiB
+  [go] -> ramp:1 ops=30000 workers=1 rate=
+  [go] <- ramp:1 wall=2.02s appcpu=0.99s pgcpu=1.11s rss=26MiB
+  [go] -> ramp:4 ops=30000 workers=4 rate=
+  [go] <- ramp:4 wall=0.72s appcpu=0.99s pgcpu=1.18s rss=28MiB
+  [go] -> ramp:8 ops=30000 workers=8 rate=
+  [go] <- ramp:8 wall=0.54s appcpu=1.24s pgcpu=1.69s rss=29MiB
+  [go] -> ramp:16 ops=30000 workers=16 rate=
+  [go] <- ramp:16 wall=0.42s appcpu=1.38s pgcpu=1.95s rss=29MiB
+  [go] -> ramp:32 ops=30000 workers=32 rate=
+  [go] <- ramp:32 wall=0.41s appcpu=1.26s pgcpu=2.03s rss=33MiB
+  [go] -> ramp:64 ops=30000 workers=64 rate=
+  [go] <- ramp:64 wall=0.44s appcpu=1.19s pgcpu=2.16s rss=37MiB
+  [go] -> open:10000 ops=80000 workers=16 rate=10000
+  [go] <- open:10000 wall=8.03s appcpu=3.04s pgcpu=3.17s rss=37MiB
+  [go] -> open:25000 ops=50000 workers=16 rate=25000
+  [go] <- open:25000 wall=2.03s appcpu=1.66s pgcpu=1.95s rss=37MiB
+  [go] -> open:40000 ops=80000 workers=16 rate=40000
+  [go] <- open:40000 wall=2.03s appcpu=2.87s pgcpu=3.48s rss=37MiB
+  [go] -> open:55000 ops=110000 workers=16 rate=55000
+  [go] <- open:55000 wall=2.03s appcpu=4.80s pgcpu=5.87s rss=37MiB
+  [go] -> open:70000 ops=140000 workers=16 rate=70000
+  [go] <- open:70000 wall=2.04s appcpu=7.09s pgcpu=9.05s rss=38MiB
+  [go] -> open:90000 ops=180000 workers=16 rate=90000
+  [go] <- open:90000 wall=2.10s appcpu=8.72s pgcpu=10.63s rss=38MiB
+[ok] ref_100000_p4_go in 30s
+[run] ref_100000_p4_java: /Users/carlos/dev/GovsJavaBenchClaude/toolchain/jdk/Contents/Home/bin/java -cp /Users/carlos/dev/GovsJavaBenchClaude/toolchain/bench-java:/Users/carlos/dev/GovsJavaBenchClaude/toolchain/lib/postgresql-42.7.15.jar Bench --dsn jdbc:postgresql://127.0.0.1:54329/bench?user=bench&currentSchema=workload&prepareThreshold=1 --sqldir /Users/carlos/dev/GovsJavaBenchClaude/sql --scale 100000 --mode reference --rate 0 --out /Users/carlos/dev/GovsJavaBenchClaude/results/ref_100000_p4_java.app.json
+  [java] -> warm:import ops=20000 workers= rate=
+  [java] <- warm:import wall=0.12s appcpu=0.10s pgcpu=0.08s rss=87MiB
+  [java] -> warm:profile ops=4000 workers=4 rate=
+  [java] <- warm:profile wall=0.12s appcpu=0.32s pgcpu=0.15s rss=93MiB
+  [java] -> warm:portfolio ops=1200 workers=4 rate=
+  [java] <- warm:portfolio wall=0.08s appcpu=0.17s pgcpu=0.06s rss=105MiB
+  [java] -> warm:report ops=80 workers=4 rate=
+  [java] <- warm:report wall=0.04s appcpu=0.00s pgcpu=0.02s rss=107MiB
+  [java] -> warm:issue ops=600 workers=4 rate=
+  [java] <- warm:issue wall=0.06s appcpu=0.04s pgcpu=0.04s rss=107MiB
+  [java] -> warm:settle ops=600 workers=4 rate=
+  [java] <- warm:settle wall=0.06s appcpu=0.02s pgcpu=0.04s rss=108MiB
+  [java] -> warm:transfer ops=600 workers=4 rate=
+  [java] <- warm:transfer wall=0.06s appcpu=0.04s pgcpu=0.06s rss=108MiB
+  [java] -> warm:mixed ops=3000 workers=4 rate=
+  [java] <- warm:mixed wall=0.13s appcpu=0.14s pgcpu=0.15s rss=111MiB
+  [java] -> import ops=100000 workers= rate=
+  [java] <- import wall=0.54s appcpu=0.07s pgcpu=0.46s rss=123MiB
+  [java] -> profile ops=40000 workers=4 rate=
+  [java] <- profile wall=0.72s appcpu=1.33s pgcpu=1.27s rss=124MiB
+  [java] -> portfolio ops=12000 workers=4 rate=
+  [java] <- portfolio wall=0.29s appcpu=0.39s pgcpu=0.54s rss=124MiB
+  [java] -> report ops=800 workers=4 rate=
+  [java] <- report wall=0.10s appcpu=0.02s pgcpu=0.19s rss=124MiB
+  [java] -> issue ops=6000 workers=4 rate=
+  [java] <- issue wall=0.20s appcpu=0.14s pgcpu=0.31s rss=124MiB
+  [java] -> settle ops=6000 workers=4 rate=
+  [java] <- settle wall=0.19s appcpu=0.14s pgcpu=0.32s rss=124MiB
+  [java] -> transfer ops=6000 workers=4 rate=
+  [java] <- transfer wall=0.23s appcpu=0.15s pgcpu=0.49s rss=124MiB
+  [java] -> mixed ops=30000 workers=4 rate=
+  [java] <- mixed wall=0.66s appcpu=0.71s pgcpu=1.11s rss=125MiB
+  [java] -> ramp:1 ops=30000 workers=1 rate=
+  [java] <- ramp:1 wall=1.93s appcpu=0.91s pgcpu=1.06s rss=129MiB
+  [java] -> ramp:4 ops=30000 workers=4 rate=
+  [java] <- ramp:4 wall=0.69s appcpu=0.76s pgcpu=1.16s rss=133MiB
+  [java] -> ramp:8 ops=30000 workers=8 rate=
+  [java] <- ramp:8 wall=0.49s appcpu=1.07s pgcpu=1.59s rss=133MiB
+  [java] -> ramp:16 ops=30000 workers=16 rate=
+  [java] <- ramp:16 wall=0.40s appcpu=1.31s pgcpu=2.00s rss=134MiB
+  [java] -> ramp:32 ops=30000 workers=32 rate=
+  [java] <- ramp:32 wall=0.40s appcpu=1.31s pgcpu=2.13s rss=136MiB
+  [java] -> ramp:64 ops=30000 workers=64 rate=
+  [java] <- ramp:64 wall=0.41s appcpu=1.32s pgcpu=2.25s rss=140MiB
+  [java] -> open:10000 ops=80000 workers=16 rate=10000
+  [java] <- open:10000 wall=8.04s appcpu=2.86s pgcpu=3.71s rss=136MiB
+  [java] -> open:25000 ops=50000 workers=16 rate=25000
+  [java] <- open:25000 wall=2.03s appcpu=1.44s pgcpu=2.02s rss=136MiB
+  [java] -> open:40000 ops=80000 workers=16 rate=40000
+  [java] <- open:40000 wall=2.04s appcpu=2.30s pgcpu=3.27s rss=136MiB
+  [java] -> open:55000 ops=110000 workers=16 rate=55000
+  [java] <- open:55000 wall=2.04s appcpu=3.65s pgcpu=4.79s rss=136MiB
+  [java] -> open:70000 ops=140000 workers=16 rate=70000
+  [java] <- open:70000 wall=2.04s appcpu=6.90s pgcpu=9.06s rss=136MiB
+  [java] -> open:90000 ops=180000 workers=16 rate=90000
+  [java] <- open:90000 wall=2.16s appcpu=7.86s pgcpu=11.71s rss=136MiB
+[ok] ref_100000_p4_java in 30s
+[approval] scale=100000 java=[(10000, True), (25000, True), (40000, True), (55000, True), (70000, True), (90000, False)] go=[(10000, True), (25000, True), (40000, True), (55000, True), (70000, True), (90000, False)] common=70000
+[run] ref_1000000_p1_java: /Users/carlos/dev/GovsJavaBenchClaude/toolchain/jdk/Contents/Home/bin/java -cp /Users/carlos/dev/GovsJavaBenchClaude/toolchain/bench-java:/Users/carlos/dev/GovsJavaBenchClaude/toolchain/lib/postgresql-42.7.15.jar Bench --dsn jdbc:postgresql://127.0.0.1:54329/bench?user=bench&currentSchema=workload&prepareThreshold=1 --sqldir /Users/carlos/dev/GovsJavaBenchClaude/sql --scale 1000000 --mode reference --rate 0 --out /Users/carlos/dev/GovsJavaBenchClaude/results/ref_1000000_p1_java.app.json
+  [java] -> warm:import ops=20000 workers= rate=
+  [java] <- warm:import wall=0.11s appcpu=0.09s pgcpu=0.08s rss=86MiB
+  [java] -> warm:profile ops=4000 workers=4 rate=
+  [java] <- warm:profile wall=0.11s appcpu=0.30s pgcpu=0.14s rss=93MiB
+  [java] -> warm:portfolio ops=1200 workers=4 rate=
+  [java] <- warm:portfolio wall=0.07s appcpu=0.08s pgcpu=0.06s rss=103MiB
+  [java] -> warm:report ops=80 workers=4 rate=
+  [java] <- warm:report wall=0.05s appcpu=0.01s pgcpu=0.02s rss=104MiB
+  [java] -> warm:issue ops=600 workers=4 rate=
+  [java] <- warm:issue wall=0.05s appcpu=0.03s pgcpu=0.04s rss=105MiB
+  [java] -> warm:settle ops=600 workers=4 rate=
+  [java] <- warm:settle wall=0.07s appcpu=0.02s pgcpu=0.04s rss=105MiB
+  [java] -> warm:transfer ops=600 workers=4 rate=
+  [java] <- warm:transfer wall=0.07s appcpu=0.06s pgcpu=0.09s rss=106MiB
+  [java] -> warm:mixed ops=3000 workers=4 rate=
+  [java] <- warm:mixed wall=0.10s appcpu=0.10s pgcpu=0.13s rss=108MiB
+  [java] -> import ops=1000000 workers= rate=
+  [java] <- import wall=5.76s appcpu=0.50s pgcpu=4.96s rss=122MiB
+  [java] -> profile ops=40000 workers=4 rate=
+  [java] <- profile wall=0.71s appcpu=1.29s pgcpu=1.31s rss=121MiB
+  [java] -> portfolio ops=12000 workers=4 rate=
+  [java] <- portfolio wall=0.32s appcpu=0.41s pgcpu=0.71s rss=121MiB
+  [java] -> report ops=800 workers=4 rate=
+  [java] <- report wall=0.10s appcpu=0.03s pgcpu=0.22s rss=121MiB
+  [java] -> issue ops=6000 workers=4 rate=
+  [java] <- issue wall=0.19s appcpu=0.13s pgcpu=0.31s rss=121MiB
+  [java] -> settle ops=6000 workers=4 rate=
+  [java] <- settle wall=0.18s appcpu=0.14s pgcpu=0.32s rss=121MiB
+  [java] -> transfer ops=6000 workers=4 rate=
+  [java] <- transfer wall=0.27s appcpu=0.14s pgcpu=0.59s rss=121MiB
+  [java] -> mixed ops=30000 workers=4 rate=
+  [java] <- mixed wall=0.69s appcpu=0.72s pgcpu=1.19s rss=117MiB
+  [java] -> ramp:1 ops=30000 workers=1 rate=
+  [java] <- ramp:1 wall=1.99s appcpu=0.82s pgcpu=1.13s rss=122MiB
+  [java] -> ramp:4 ops=30000 workers=4 rate=
+  [java] <- ramp:4 wall=0.70s appcpu=0.75s pgcpu=1.19s rss=122MiB
+  [java] -> ramp:8 ops=30000 workers=8 rate=
+  [java] <- ramp:8 wall=0.51s appcpu=1.04s pgcpu=1.71s rss=123MiB
+  [java] -> ramp:16 ops=30000 workers=16 rate=
+  [java] <- ramp:16 wall=0.43s appcpu=1.30s pgcpu=2.17s rss=124MiB
+  [java] -> ramp:32 ops=30000 workers=32 rate=
+  [java] <- ramp:32 wall=0.47s appcpu=1.34s pgcpu=2.47s rss=126MiB
+  [java] -> ramp:64 ops=30000 workers=64 rate=
+  [java] <- ramp:64 wall=0.43s appcpu=1.31s pgcpu=2.49s rss=129MiB
+  [java] -> open:10000 ops=80000 workers=16 rate=10000
+  [java] <- open:10000 wall=8.04s appcpu=2.84s pgcpu=3.88s rss=125MiB
+  [java] -> open:25000 ops=50000 workers=16 rate=25000
+  [java] <- open:25000 wall=2.04s appcpu=1.45s pgcpu=2.15s rss=125MiB
+  [java] -> open:40000 ops=80000 workers=16 rate=40000
+  [java] <- open:40000 wall=2.03s appcpu=2.43s pgcpu=3.60s rss=125MiB
+  [java] -> open:55000 ops=110000 workers=16 rate=55000
+  [java] <- open:55000 wall=2.04s appcpu=3.95s pgcpu=5.20s rss=125MiB
+  [java] -> open:70000 ops=140000 workers=16 rate=70000
+  [java] <- open:70000 wall=2.04s appcpu=6.73s pgcpu=9.63s rss=125MiB
+  [java] -> open:90000 ops=180000 workers=16 rate=90000
+  [java] <- open:90000 wall=2.26s appcpu=7.95s pgcpu=12.76s rss=127MiB
+[ok] ref_1000000_p1_java in 37s
+[run] ref_1000000_p1_go: /Users/carlos/dev/GovsJavaBenchClaude/toolchain/bench-go --dsn postgres://bench@127.0.0.1:54329/bench?search_path=workload --sqldir /Users/carlos/dev/GovsJavaBenchClaude/sql --scale 1000000 --mode reference --rate 0 --out /Users/carlos/dev/GovsJavaBenchClaude/results/ref_1000000_p1_go.app.json
+  [go] -> warm:import ops=20000 workers= rate=
+  [go] <- warm:import wall=0.11s appcpu=0.03s pgcpu=0.08s rss=17MiB
+  [go] -> warm:profile ops=4000 workers=4 rate=
+  [go] <- warm:profile wall=0.10s appcpu=0.15s pgcpu=0.13s rss=19MiB
+  [go] -> warm:portfolio ops=1200 workers=4 rate=
+  [go] <- warm:portfolio wall=0.07s appcpu=0.05s pgcpu=0.05s rss=19MiB
+  [go] -> warm:report ops=80 workers=4 rate=
+  [go] <- warm:report wall=0.04s appcpu=0.00s pgcpu=0.02s rss=19MiB
+  [go] -> warm:issue ops=600 workers=4 rate=
+  [go] <- warm:issue wall=0.08s appcpu=0.02s pgcpu=0.04s rss=19MiB
+  [go] -> warm:settle ops=600 workers=4 rate=
+  [go] <- warm:settle wall=0.06s appcpu=0.02s pgcpu=0.04s rss=19MiB
+  [go] -> warm:transfer ops=600 workers=4 rate=
+  [go] <- warm:transfer wall=0.08s appcpu=0.02s pgcpu=0.06s rss=20MiB
+  [go] -> warm:mixed ops=3000 workers=4 rate=
+  [go] <- warm:mixed wall=0.13s appcpu=0.10s pgcpu=0.13s rss=20MiB
+  [go] -> import ops=1000000 workers= rate=
+  [go] <- import wall=6.69s appcpu=1.35s pgcpu=4.91s rss=21MiB
+  [go] -> profile ops=40000 workers=4 rate=
+  [go] <- profile wall=0.73s appcpu=1.48s pgcpu=1.31s rss=22MiB
+  [go] -> portfolio ops=12000 workers=4 rate=
+  [go] <- portfolio wall=0.32s appcpu=0.49s pgcpu=0.67s rss=22MiB
+  [go] -> report ops=800 workers=4 rate=
+  [go] <- report wall=0.09s appcpu=0.04s pgcpu=0.22s rss=22MiB
+  [go] -> issue ops=6000 workers=4 rate=
+  [go] <- issue wall=0.20s appcpu=0.19s pgcpu=0.32s rss=22MiB
+  [go] -> settle ops=6000 workers=4 rate=
+  [go] <- settle wall=0.19s appcpu=0.19s pgcpu=0.33s rss=22MiB
+  [go] -> transfer ops=6000 workers=4 rate=
+  [go] <- transfer wall=0.28s appcpu=0.21s pgcpu=0.60s rss=22MiB
+  [go] -> mixed ops=30000 workers=4 rate=
+  [go] <- mixed wall=0.71s appcpu=0.94s pgcpu=1.20s rss=22MiB
+  [go] -> ramp:1 ops=30000 workers=1 rate=
+  [go] <- ramp:1 wall=2.00s appcpu=0.95s pgcpu=1.13s rss=27MiB
+  [go] -> ramp:4 ops=30000 workers=4 rate=
+  [go] <- ramp:4 wall=0.73s appcpu=0.96s pgcpu=1.22s rss=28MiB
+  [go] -> ramp:8 ops=30000 workers=8 rate=
+  [go] <- ramp:8 wall=0.54s appcpu=1.24s pgcpu=1.76s rss=29MiB
+  [go] -> ramp:16 ops=30000 workers=16 rate=
+  [go] <- ramp:16 wall=0.44s appcpu=1.43s pgcpu=2.16s rss=29MiB
+  [go] -> ramp:32 ops=30000 workers=32 rate=
+  [go] <- ramp:32 wall=0.41s appcpu=1.26s pgcpu=2.31s rss=31MiB
+  [go] -> ramp:64 ops=30000 workers=64 rate=
+  [go] <- ramp:64 wall=0.41s appcpu=1.23s pgcpu=2.48s rss=37MiB
+  [go] -> open:10000 ops=80000 workers=16 rate=10000
+  [go] <- open:10000 wall=8.04s appcpu=3.00s pgcpu=3.36s rss=38MiB
+  [go] -> open:25000 ops=50000 workers=16 rate=25000
+  [go] <- open:25000 wall=2.04s appcpu=1.64s pgcpu=2.08s rss=38MiB
+  [go] -> open:40000 ops=80000 workers=16 rate=40000
+  [go] <- open:40000 wall=2.03s appcpu=2.68s pgcpu=3.42s rss=38MiB
+  [go] -> open:55000 ops=110000 workers=16 rate=55000
+  [go] <- open:55000 wall=2.03s appcpu=4.75s pgcpu=5.99s rss=38MiB
+  [go] -> open:70000 ops=140000 workers=16 rate=70000
+  [go] <- open:70000 wall=2.04s appcpu=7.25s pgcpu=9.36s rss=38MiB
+  [go] -> open:90000 ops=180000 workers=16 rate=90000
+  [go] <- open:90000 wall=2.18s appcpu=8.96s pgcpu=11.88s rss=39MiB
+[ok] ref_1000000_p1_go in 38s
+[run] ref_1000000_p2_go: /Users/carlos/dev/GovsJavaBenchClaude/toolchain/bench-go --dsn postgres://bench@127.0.0.1:54329/bench?search_path=workload --sqldir /Users/carlos/dev/GovsJavaBenchClaude/sql --scale 1000000 --mode reference --rate 0 --out /Users/carlos/dev/GovsJavaBenchClaude/results/ref_1000000_p2_go.app.json
+  [go] -> warm:import ops=20000 workers= rate=
+  [go] <- warm:import wall=0.11s appcpu=0.03s pgcpu=0.08s rss=17MiB
+  [go] -> warm:profile ops=4000 workers=4 rate=
+  [go] <- warm:profile wall=0.11s appcpu=0.15s pgcpu=0.13s rss=19MiB
+  [go] -> warm:portfolio ops=1200 workers=4 rate=
+  [go] <- warm:portfolio wall=0.05s appcpu=0.05s pgcpu=0.05s rss=19MiB
+  [go] -> warm:report ops=80 workers=4 rate=
+  [go] <- warm:report wall=0.04s appcpu=0.00s pgcpu=0.02s rss=19MiB
+  [go] -> warm:issue ops=600 workers=4 rate=
+  [go] <- warm:issue wall=0.05s appcpu=0.02s pgcpu=0.04s rss=19MiB
+  [go] -> warm:settle ops=600 workers=4 rate=
+  [go] <- warm:settle wall=0.06s appcpu=0.02s pgcpu=0.04s rss=19MiB
+  [go] -> warm:transfer ops=600 workers=4 rate=
+  [go] <- warm:transfer wall=0.07s appcpu=0.02s pgcpu=0.06s rss=19MiB
+  [go] -> warm:mixed ops=3000 workers=4 rate=
+  [go] <- warm:mixed wall=0.11s appcpu=0.10s pgcpu=0.12s rss=20MiB
+  [go] -> import ops=1000000 workers= rate=
+  [go] <- import wall=5.77s appcpu=1.36s pgcpu=4.91s rss=21MiB
+  [go] -> profile ops=40000 workers=4 rate=
+  [go] <- profile wall=0.74s appcpu=1.47s pgcpu=1.31s rss=21MiB
+  [go] -> portfolio ops=12000 workers=4 rate=
+  [go] <- portfolio wall=0.32s appcpu=0.51s pgcpu=0.68s rss=21MiB
+  [go] -> report ops=800 workers=4 rate=
+  [go] <- report wall=0.09s appcpu=0.04s pgcpu=0.22s rss=21MiB
+  [go] -> issue ops=6000 workers=4 rate=
+  [go] <- issue wall=0.20s appcpu=0.20s pgcpu=0.32s rss=21MiB
+  [go] -> settle ops=6000 workers=4 rate=
+  [go] <- settle wall=0.20s appcpu=0.19s pgcpu=0.33s rss=21MiB
+  [go] -> transfer ops=6000 workers=4 rate=
+  [go] <- transfer wall=0.27s appcpu=0.21s pgcpu=0.60s rss=21MiB
+  [go] -> mixed ops=30000 workers=4 rate=
+  [go] <- mixed wall=0.71s appcpu=0.95s pgcpu=1.20s rss=21MiB
+  [go] -> ramp:1 ops=30000 workers=1 rate=
+  [go] <- ramp:1 wall=1.98s appcpu=0.94s pgcpu=1.12s rss=27MiB
+  [go] -> ramp:4 ops=30000 workers=4 rate=
+  [go] <- ramp:4 wall=0.72s appcpu=0.95s pgcpu=1.21s rss=29MiB
+  [go] -> ramp:8 ops=30000 workers=8 rate=
+  [go] <- ramp:8 wall=0.54s appcpu=1.22s pgcpu=1.75s rss=29MiB
+  [go] -> ramp:16 ops=30000 workers=16 rate=
+  [go] <- ramp:16 wall=0.44s appcpu=1.42s pgcpu=2.18s rss=30MiB
+  [go] -> ramp:32 ops=30000 workers=32 rate=
+  [go] <- ramp:32 wall=0.41s appcpu=1.31s pgcpu=2.25s rss=32MiB
+  [go] -> ramp:64 ops=30000 workers=64 rate=
+  [go] <- ramp:64 wall=0.44s appcpu=1.21s pgcpu=2.45s rss=35MiB
+  [go] -> open:10000 ops=80000 workers=16 rate=10000
+  [go] <- open:10000 wall=8.04s appcpu=3.12s pgcpu=3.49s rss=35MiB
+  [go] -> open:25000 ops=50000 workers=16 rate=25000
+  [go] <- open:25000 wall=2.03s appcpu=1.66s pgcpu=2.12s rss=36MiB
+  [go] -> open:40000 ops=80000 workers=16 rate=40000
+  [go] <- open:40000 wall=2.03s appcpu=2.71s pgcpu=3.45s rss=36MiB
+  [go] -> open:55000 ops=110000 workers=16 rate=55000
+  [go] <- open:55000 wall=2.04s appcpu=4.61s pgcpu=5.72s rss=36MiB
+  [go] -> open:70000 ops=140000 workers=16 rate=70000
+  [go] <- open:70000 wall=2.04s appcpu=7.33s pgcpu=9.25s rss=36MiB
+  [go] -> open:90000 ops=180000 workers=16 rate=90000
+  [go] <- open:90000 wall=2.15s appcpu=9.17s pgcpu=11.67s rss=37MiB
+[ok] ref_1000000_p2_go in 37s
+[run] ref_1000000_p2_java: /Users/carlos/dev/GovsJavaBenchClaude/toolchain/jdk/Contents/Home/bin/java -cp /Users/carlos/dev/GovsJavaBenchClaude/toolchain/bench-java:/Users/carlos/dev/GovsJavaBenchClaude/toolchain/lib/postgresql-42.7.15.jar Bench --dsn jdbc:postgresql://127.0.0.1:54329/bench?user=bench&currentSchema=workload&prepareThreshold=1 --sqldir /Users/carlos/dev/GovsJavaBenchClaude/sql --scale 1000000 --mode reference --rate 0 --out /Users/carlos/dev/GovsJavaBenchClaude/results/ref_1000000_p2_java.app.json
+  [java] -> warm:import ops=20000 workers= rate=
+  [java] <- warm:import wall=0.11s appcpu=0.10s pgcpu=0.08s rss=88MiB
+  [java] -> warm:profile ops=4000 workers=4 rate=
+  [java] <- warm:profile wall=0.12s appcpu=0.30s pgcpu=0.14s rss=94MiB
+  [java] -> warm:portfolio ops=1200 workers=4 rate=
+  [java] <- warm:portfolio wall=0.07s appcpu=0.09s pgcpu=0.06s rss=104MiB
+  [java] -> warm:report ops=80 workers=4 rate=
+  [java] <- warm:report wall=0.04s appcpu=0.02s pgcpu=0.02s rss=106MiB
+  [java] -> warm:issue ops=600 workers=4 rate=
+  [java] <- warm:issue wall=0.07s appcpu=0.06s pgcpu=0.04s rss=107MiB
+  [java] -> warm:settle ops=600 workers=4 rate=
+  [java] <- warm:settle wall=0.07s appcpu=0.02s pgcpu=0.04s rss=107MiB
+  [java] -> warm:transfer ops=600 workers=4 rate=
+  [java] <- warm:transfer wall=0.08s appcpu=0.03s pgcpu=0.06s rss=108MiB
+  [java] -> warm:mixed ops=3000 workers=4 rate=
+  [java] <- warm:mixed wall=0.12s appcpu=0.10s pgcpu=0.12s rss=110MiB
+  [java] -> import ops=1000000 workers= rate=
+  [java] <- import wall=6.39s appcpu=0.51s pgcpu=4.93s rss=123MiB
+  [java] -> profile ops=40000 workers=4 rate=
+  [java] <- profile wall=0.72s appcpu=1.28s pgcpu=1.32s rss=120MiB
+  [java] -> portfolio ops=12000 workers=4 rate=
+  [java] <- portfolio wall=0.31s appcpu=0.39s pgcpu=0.67s rss=120MiB
+  [java] -> report ops=800 workers=4 rate=
+  [java] <- report wall=0.12s appcpu=0.03s pgcpu=0.26s rss=120MiB
+  [java] -> issue ops=6000 workers=4 rate=
+  [java] <- issue wall=0.20s appcpu=0.16s pgcpu=0.34s rss=121MiB
+  [java] -> settle ops=6000 workers=4 rate=
+  [java] <- settle wall=0.20s appcpu=0.15s pgcpu=0.34s rss=121MiB
+  [java] -> transfer ops=6000 workers=4 rate=
+  [java] <- transfer wall=0.27s appcpu=0.15s pgcpu=0.62s rss=121MiB
+  [java] -> mixed ops=30000 workers=4 rate=
+  [java] <- mixed wall=0.85s appcpu=0.90s pgcpu=1.50s rss=117MiB
+  [java] -> ramp:1 ops=30000 workers=1 rate=
+  [java] <- ramp:1 wall=1.97s appcpu=0.83s pgcpu=1.10s rss=121MiB
+  [java] -> ramp:4 ops=30000 workers=4 rate=
+  [java] <- ramp:4 wall=0.68s appcpu=0.76s pgcpu=1.17s rss=122MiB
+  [java] -> ramp:8 ops=30000 workers=8 rate=
+  [java] <- ramp:8 wall=0.53s appcpu=1.04s pgcpu=1.75s rss=123MiB
+  [java] -> ramp:16 ops=30000 workers=16 rate=
+  [java] <- ramp:16 wall=0.43s appcpu=1.29s pgcpu=2.16s rss=124MiB
+  [java] -> ramp:32 ops=30000 workers=32 rate=
+  [java] <- ramp:32 wall=0.42s appcpu=1.32s pgcpu=2.33s rss=125MiB
+  [java] -> ramp:64 ops=30000 workers=64 rate=
+  [java] <- ramp:64 wall=0.43s appcpu=1.27s pgcpu=2.37s rss=129MiB
+  [java] -> open:10000 ops=80000 workers=16 rate=10000
+  [java] <- open:10000 wall=8.03s appcpu=2.74s pgcpu=4.08s rss=125MiB
+  [java] -> open:25000 ops=50000 workers=16 rate=25000
+  [java] <- open:25000 wall=2.03s appcpu=1.41s pgcpu=2.15s rss=125MiB
+  [java] -> open:40000 ops=80000 workers=16 rate=40000
+  [java] <- open:40000 wall=2.04s appcpu=2.31s pgcpu=3.44s rss=125MiB
+  [java] -> open:55000 ops=110000 workers=16 rate=55000
+  [java] <- open:55000 wall=2.04s appcpu=3.84s pgcpu=5.17s rss=125MiB
+  [java] -> open:70000 ops=140000 workers=16 rate=70000
+  [java] <- open:70000 wall=2.04s appcpu=6.80s pgcpu=9.12s rss=125MiB
+  [java] -> open:90000 ops=180000 workers=16 rate=90000
+  [java] <- open:90000 wall=2.26s appcpu=8.05s pgcpu=12.63s rss=128MiB
+[ok] ref_1000000_p2_java in 38s
+[run] ref_1000000_p3_java: /Users/carlos/dev/GovsJavaBenchClaude/toolchain/jdk/Contents/Home/bin/java -cp /Users/carlos/dev/GovsJavaBenchClaude/toolchain/bench-java:/Users/carlos/dev/GovsJavaBenchClaude/toolchain/lib/postgresql-42.7.15.jar Bench --dsn jdbc:postgresql://127.0.0.1:54329/bench?user=bench&currentSchema=workload&prepareThreshold=1 --sqldir /Users/carlos/dev/GovsJavaBenchClaude/sql --scale 1000000 --mode reference --rate 0 --out /Users/carlos/dev/GovsJavaBenchClaude/results/ref_1000000_p3_java.app.json
+  [java] -> warm:import ops=20000 workers= rate=
+  [java] <- warm:import wall=0.11s appcpu=0.09s pgcpu=0.08s rss=83MiB
+  [java] -> warm:profile ops=4000 workers=4 rate=
+  [java] <- warm:profile wall=0.12s appcpu=0.30s pgcpu=0.14s rss=90MiB
+  [java] -> warm:portfolio ops=1200 workers=4 rate=
+  [java] <- warm:portfolio wall=0.07s appcpu=0.08s pgcpu=0.06s rss=99MiB
+  [java] -> warm:report ops=80 workers=4 rate=
+  [java] <- warm:report wall=0.04s appcpu=0.01s pgcpu=0.02s rss=101MiB
+  [java] -> warm:issue ops=600 workers=4 rate=
+  [java] <- warm:issue wall=0.07s appcpu=0.07s pgcpu=0.04s rss=101MiB
+  [java] -> warm:settle ops=600 workers=4 rate=
+  [java] <- warm:settle wall=0.06s appcpu=0.02s pgcpu=0.04s rss=102MiB
+  [java] -> warm:transfer ops=600 workers=4 rate=
+  [java] <- warm:transfer wall=0.08s appcpu=0.03s pgcpu=0.06s rss=102MiB
+  [java] -> warm:mixed ops=3000 workers=4 rate=
+  [java] <- warm:mixed wall=0.13s appcpu=0.08s pgcpu=0.12s rss=107MiB
+  [java] -> import ops=1000000 workers= rate=
+  [java] <- import wall=6.14s appcpu=0.50s pgcpu=4.94s rss=122MiB
+  [java] -> profile ops=40000 workers=4 rate=
+  [java] <- profile wall=0.71s appcpu=1.31s pgcpu=1.32s rss=118MiB
+  [java] -> portfolio ops=12000 workers=4 rate=
+  [java] <- portfolio wall=0.31s appcpu=0.40s pgcpu=0.68s rss=118MiB
+  [java] -> report ops=800 workers=4 rate=
+  [java] <- report wall=0.09s appcpu=0.02s pgcpu=0.23s rss=118MiB
+  [java] -> issue ops=6000 workers=4 rate=
+  [java] <- issue wall=0.18s appcpu=0.13s pgcpu=0.31s rss=118MiB
+  [java] -> settle ops=6000 workers=4 rate=
+  [java] <- settle wall=0.18s appcpu=0.14s pgcpu=0.32s rss=118MiB
+  [java] -> transfer ops=6000 workers=4 rate=
+  [java] <- transfer wall=0.25s appcpu=0.14s pgcpu=0.58s rss=118MiB
+  [java] -> mixed ops=30000 workers=4 rate=
+  [java] <- mixed wall=0.67s appcpu=0.71s pgcpu=1.17s rss=119MiB
+  [java] -> ramp:1 ops=30000 workers=1 rate=
+  [java] <- ramp:1 wall=1.98s appcpu=0.80s pgcpu=1.11s rss=118MiB
+  [java] -> ramp:4 ops=30000 workers=4 rate=
+  [java] <- ramp:4 wall=0.67s appcpu=0.73s pgcpu=1.16s rss=120MiB
+  [java] -> ramp:8 ops=30000 workers=8 rate=
+  [java] <- ramp:8 wall=0.51s appcpu=1.04s pgcpu=1.72s rss=120MiB
+  [java] -> ramp:16 ops=30000 workers=16 rate=
+  [java] <- ramp:16 wall=0.42s appcpu=1.29s pgcpu=2.16s rss=121MiB
+  [java] -> ramp:32 ops=30000 workers=32 rate=
+  [java] <- ramp:32 wall=0.43s appcpu=1.28s pgcpu=2.24s rss=123MiB
+  [java] -> ramp:64 ops=30000 workers=64 rate=
+  [java] <- ramp:64 wall=0.43s appcpu=1.28s pgcpu=2.33s rss=127MiB
+  [java] -> open:10000 ops=80000 workers=16 rate=10000
+  [java] <- open:10000 wall=8.03s appcpu=2.83s pgcpu=3.92s rss=122MiB
+  [java] -> open:25000 ops=50000 workers=16 rate=25000
+  [java] <- open:25000 wall=2.04s appcpu=1.43s pgcpu=2.13s rss=123MiB
+  [java] -> open:40000 ops=80000 workers=16 rate=40000
+  [java] <- open:40000 wall=2.04s appcpu=2.42s pgcpu=3.57s rss=123MiB
+  [java] -> open:55000 ops=110000 workers=16 rate=55000
+  [java] <- open:55000 wall=2.03s appcpu=5.35s pgcpu=7.72s rss=123MiB
+  [java] -> open:70000 ops=140000 workers=16 rate=70000
+  [java] <- open:70000 wall=2.03s appcpu=6.56s pgcpu=9.80s rss=123MiB
+  [java] -> open:90000 ops=180000 workers=16 rate=90000
+  [java] <- open:90000 wall=3.24s appcpu=7.79s pgcpu=13.76s rss=126MiB
+[ok] ref_1000000_p3_java in 38s
+[run] ref_1000000_p3_go: /Users/carlos/dev/GovsJavaBenchClaude/toolchain/bench-go --dsn postgres://bench@127.0.0.1:54329/bench?search_path=workload --sqldir /Users/carlos/dev/GovsJavaBenchClaude/sql --scale 1000000 --mode reference --rate 0 --out /Users/carlos/dev/GovsJavaBenchClaude/results/ref_1000000_p3_go.app.json
+  [go] -> warm:import ops=20000 workers= rate=
+  [go] <- warm:import wall=0.11s appcpu=0.03s pgcpu=0.08s rss=17MiB
+  [go] -> warm:profile ops=4000 workers=4 rate=
+  [go] <- warm:profile wall=0.10s appcpu=0.15s pgcpu=0.13s rss=19MiB
+  [go] -> warm:portfolio ops=1200 workers=4 rate=
+  [go] <- warm:portfolio wall=0.06s appcpu=0.05s pgcpu=0.05s rss=19MiB
+  [go] -> warm:report ops=80 workers=4 rate=
+  [go] <- warm:report wall=0.04s appcpu=0.00s pgcpu=0.02s rss=19MiB
+  [go] -> warm:issue ops=600 workers=4 rate=
+  [go] <- warm:issue wall=0.06s appcpu=0.02s pgcpu=0.04s rss=19MiB
+  [go] -> warm:settle ops=600 workers=4 rate=
+  [go] <- warm:settle wall=0.05s appcpu=0.02s pgcpu=0.04s rss=19MiB
+  [go] -> warm:transfer ops=600 workers=4 rate=
+  [go] <- warm:transfer wall=0.06s appcpu=0.03s pgcpu=0.06s rss=19MiB
+  [go] -> warm:mixed ops=3000 workers=4 rate=
+  [go] <- warm:mixed wall=0.11s appcpu=0.11s pgcpu=0.14s rss=20MiB
+  [go] -> import ops=1000000 workers= rate=
+  [go] <- import wall=7.66s appcpu=1.50s pgcpu=5.38s rss=22MiB
+  [go] -> profile ops=40000 workers=4 rate=
+  [go] <- profile wall=0.88s appcpu=1.67s pgcpu=1.59s rss=22MiB
+  [go] -> portfolio ops=12000 workers=4 rate=
+  [go] <- portfolio wall=0.32s appcpu=0.49s pgcpu=0.67s rss=22MiB
+  [go] -> report ops=800 workers=4 rate=
+  [go] <- report wall=0.09s appcpu=0.04s pgcpu=0.22s rss=22MiB
+  [go] -> issue ops=6000 workers=4 rate=
+  [go] <- issue wall=0.21s appcpu=0.22s pgcpu=0.33s rss=22MiB
+  [go] -> settle ops=6000 workers=4 rate=
+  [go] <- settle wall=0.21s appcpu=0.23s pgcpu=0.36s rss=22MiB
+  [go] -> transfer ops=6000 workers=4 rate=
+  [go] <- transfer wall=0.32s appcpu=0.26s pgcpu=0.69s rss=22MiB
+  [go] -> mixed ops=30000 workers=4 rate=
+  [go] <- mixed wall=0.73s appcpu=0.98s pgcpu=1.26s rss=22MiB
+  [go] -> ramp:1 ops=30000 workers=1 rate=
+  [go] <- ramp:1 wall=2.12s appcpu=1.05s pgcpu=1.19s rss=27MiB
+  [go] -> ramp:4 ops=30000 workers=4 rate=
+  [go] <- ramp:4 wall=0.76s appcpu=0.99s pgcpu=1.27s rss=29MiB
+  [go] -> ramp:8 ops=30000 workers=8 rate=
+  [go] <- ramp:8 wall=0.60s appcpu=1.29s pgcpu=1.91s rss=29MiB
+  [go] -> ramp:16 ops=30000 workers=16 rate=
+  [go] <- ramp:16 wall=0.46s appcpu=1.41s pgcpu=2.23s rss=30MiB
+  [go] -> ramp:32 ops=30000 workers=32 rate=
+  [go] <- ramp:32 wall=0.41s appcpu=1.29s pgcpu=2.33s rss=37MiB
+  [go] -> ramp:64 ops=30000 workers=64 rate=
+  [go] <- ramp:64 wall=0.44s appcpu=1.23s pgcpu=2.55s rss=39MiB
+  [go] -> open:10000 ops=80000 workers=16 rate=10000
+  [go] <- open:10000 wall=8.04s appcpu=3.61s pgcpu=4.52s rss=39MiB
+  [go] -> open:25000 ops=50000 workers=16 rate=25000
+  [go] <- open:25000 wall=2.03s appcpu=2.01s pgcpu=2.73s rss=39MiB
+  [go] -> open:40000 ops=80000 workers=16 rate=40000
+  [go] <- open:40000 wall=2.03s appcpu=3.03s pgcpu=4.08s rss=39MiB
+  [go] -> open:55000 ops=110000 workers=16 rate=55000
+  [go] <- open:55000 wall=2.24s appcpu=4.93s pgcpu=7.41s rss=39MiB
+  [go] -> open:70000 ops=140000 workers=16 rate=70000
+  [go] <- open:70000 wall=2.98s appcpu=5.98s pgcpu=9.33s rss=37MiB
+  [go] -> open:90000 ops=180000 workers=16 rate=90000
+  [go] <- open:90000 wall=2.88s appcpu=8.11s pgcpu=12.23s rss=38MiB
+[ok] ref_1000000_p3_go in 41s
+[run] ref_1000000_p4_go: /Users/carlos/dev/GovsJavaBenchClaude/toolchain/bench-go --dsn postgres://bench@127.0.0.1:54329/bench?search_path=workload --sqldir /Users/carlos/dev/GovsJavaBenchClaude/sql --scale 1000000 --mode reference --rate 0 --out /Users/carlos/dev/GovsJavaBenchClaude/results/ref_1000000_p4_go.app.json
+  [go] -> warm:import ops=20000 workers= rate=
+  [go] <- warm:import wall=0.11s appcpu=0.03s pgcpu=0.08s rss=17MiB
+  [go] -> warm:profile ops=4000 workers=4 rate=
+  [go] <- warm:profile wall=0.11s appcpu=0.15s pgcpu=0.13s rss=19MiB
+  [go] -> warm:portfolio ops=1200 workers=4 rate=
+  [go] <- warm:portfolio wall=0.06s appcpu=0.05s pgcpu=0.05s rss=19MiB
+  [go] -> warm:report ops=80 workers=4 rate=
+  [go] <- warm:report wall=0.04s appcpu=0.00s pgcpu=0.02s rss=19MiB
+  [go] -> warm:issue ops=600 workers=4 rate=
+  [go] <- warm:issue wall=0.08s appcpu=0.02s pgcpu=0.04s rss=19MiB
+  [go] -> warm:settle ops=600 workers=4 rate=
+  [go] <- warm:settle wall=0.06s appcpu=0.02s pgcpu=0.04s rss=19MiB
+  [go] -> warm:transfer ops=600 workers=4 rate=
+  [go] <- warm:transfer wall=0.10s appcpu=0.02s pgcpu=0.06s rss=19MiB
+  [go] -> warm:mixed ops=3000 workers=4 rate=
+  [go] <- warm:mixed wall=0.18s appcpu=0.14s pgcpu=0.18s rss=20MiB
+  [go] -> import ops=1000000 workers= rate=
+  [go] <- import wall=7.28s appcpu=1.37s pgcpu=5.08s rss=21MiB
+  [go] -> profile ops=40000 workers=4 rate=
+  [go] <- profile wall=0.76s appcpu=1.49s pgcpu=1.33s rss=22MiB
+  [go] -> portfolio ops=12000 workers=4 rate=
+  [go] <- portfolio wall=0.33s appcpu=0.50s pgcpu=0.70s rss=22MiB
+  [go] -> report ops=800 workers=4 rate=
+  [go] <- report wall=0.09s appcpu=0.04s pgcpu=0.22s rss=22MiB
+  [go] -> issue ops=6000 workers=4 rate=
+  [go] <- issue wall=0.19s appcpu=0.19s pgcpu=0.31s rss=22MiB
+  [go] -> settle ops=6000 workers=4 rate=
+  [go] <- settle wall=0.27s appcpu=0.29s pgcpu=0.46s rss=22MiB
+  [go] -> transfer ops=6000 workers=4 rate=
+  [go] <- transfer wall=0.28s appcpu=0.22s pgcpu=0.63s rss=22MiB
+  [go] -> mixed ops=30000 workers=4 rate=
+  [go] <- mixed wall=0.97s appcpu=1.30s pgcpu=1.68s rss=22MiB
+  [go] -> ramp:1 ops=30000 workers=1 rate=
+  [go] <- ramp:1 wall=2.06s appcpu=1.01s pgcpu=1.16s rss=27MiB
+  [go] -> ramp:4 ops=30000 workers=4 rate=
+  [go] <- ramp:4 wall=0.73s appcpu=0.99s pgcpu=1.26s rss=29MiB
+  [go] -> ramp:8 ops=30000 workers=8 rate=
+  [go] <- ramp:8 wall=0.56s appcpu=1.23s pgcpu=1.82s rss=29MiB
+  [go] -> ramp:16 ops=30000 workers=16 rate=
+  [go] <- ramp:16 wall=0.44s appcpu=1.43s pgcpu=2.15s rss=30MiB
+  [go] -> ramp:32 ops=30000 workers=32 rate=
+  [go] <- ramp:32 wall=0.40s appcpu=1.27s pgcpu=2.34s rss=35MiB
+  [go] -> ramp:64 ops=30000 workers=64 rate=
+  [go] <- ramp:64 wall=0.46s appcpu=1.21s pgcpu=2.50s rss=39MiB
+  [go] -> open:10000 ops=80000 workers=16 rate=10000
+  [go] <- open:10000 wall=8.04s appcpu=3.11s pgcpu=3.54s rss=39MiB
+  [go] -> open:25000 ops=50000 workers=16 rate=25000
+  [go] <- open:25000 wall=2.03s appcpu=1.76s pgcpu=2.27s rss=39MiB
+  [go] -> open:40000 ops=80000 workers=16 rate=40000
+  [go] <- open:40000 wall=2.03s appcpu=2.70s pgcpu=3.50s rss=39MiB
+  [go] -> open:55000 ops=110000 workers=16 rate=55000
+  [go] <- open:55000 wall=2.04s appcpu=4.90s pgcpu=6.34s rss=40MiB
+  [go] -> open:70000 ops=140000 workers=16 rate=70000
+  [go] <- open:70000 wall=2.06s appcpu=7.34s pgcpu=9.65s rss=40MiB
+  [go] -> open:90000 ops=180000 workers=16 rate=90000
+  [go] <- open:90000 wall=2.30s appcpu=8.68s pgcpu=11.99s rss=41MiB
+[ok] ref_1000000_p4_go in 39s
+[run] ref_1000000_p4_java: /Users/carlos/dev/GovsJavaBenchClaude/toolchain/jdk/Contents/Home/bin/java -cp /Users/carlos/dev/GovsJavaBenchClaude/toolchain/bench-java:/Users/carlos/dev/GovsJavaBenchClaude/toolchain/lib/postgresql-42.7.15.jar Bench --dsn jdbc:postgresql://127.0.0.1:54329/bench?user=bench&currentSchema=workload&prepareThreshold=1 --sqldir /Users/carlos/dev/GovsJavaBenchClaude/sql --scale 1000000 --mode reference --rate 0 --out /Users/carlos/dev/GovsJavaBenchClaude/results/ref_1000000_p4_java.app.json
+  [java] -> warm:import ops=20000 workers= rate=
+  [java] <- warm:import wall=0.11s appcpu=0.10s pgcpu=0.08s rss=83MiB
+  [java] -> warm:profile ops=4000 workers=4 rate=
+  [java] <- warm:profile wall=0.12s appcpu=0.31s pgcpu=0.14s rss=91MiB
+  [java] -> warm:portfolio ops=1200 workers=4 rate=
+  [java] <- warm:portfolio wall=0.07s appcpu=0.08s pgcpu=0.06s rss=98MiB
+  [java] -> warm:report ops=80 workers=4 rate=
+  [java] <- warm:report wall=0.05s appcpu=0.00s pgcpu=0.02s rss=99MiB
+  [java] -> warm:issue ops=600 workers=4 rate=
+  [java] <- warm:issue wall=0.06s appcpu=0.05s pgcpu=0.04s rss=100MiB
+  [java] -> warm:settle ops=600 workers=4 rate=
+  [java] <- warm:settle wall=0.06s appcpu=0.02s pgcpu=0.04s rss=100MiB
+  [java] -> warm:transfer ops=600 workers=4 rate=
+  [java] <- warm:transfer wall=0.06s appcpu=0.04s pgcpu=0.06s rss=101MiB
+  [java] -> warm:mixed ops=3000 workers=4 rate=
+  [java] <- warm:mixed wall=0.11s appcpu=0.10s pgcpu=0.12s rss=106MiB
+  [java] -> import ops=1000000 workers= rate=
+  [java] <- import wall=5.84s appcpu=0.54s pgcpu=5.03s rss=119MiB
+  [java] -> profile ops=40000 workers=4 rate=
+  [java] <- profile wall=0.74s appcpu=1.33s pgcpu=1.36s rss=119MiB
+  [java] -> portfolio ops=12000 workers=4 rate=
+  [java] <- portfolio wall=0.34s appcpu=0.41s pgcpu=0.71s rss=119MiB
+  [java] -> report ops=800 workers=4 rate=
+  [java] <- report wall=0.12s appcpu=0.03s pgcpu=0.23s rss=119MiB
+  [java] -> issue ops=6000 workers=4 rate=
+  [java] <- issue wall=0.19s appcpu=0.14s pgcpu=0.31s rss=119MiB
+  [java] -> settle ops=6000 workers=4 rate=
+  [java] <- settle wall=0.19s appcpu=0.14s pgcpu=0.32s rss=119MiB
+  [java] -> transfer ops=6000 workers=4 rate=
+  [java] <- transfer wall=0.27s appcpu=0.14s pgcpu=0.60s rss=119MiB
+  [java] -> mixed ops=30000 workers=4 rate=
+  [java] <- mixed wall=0.70s appcpu=0.73s pgcpu=1.21s rss=119MiB
+  [java] -> ramp:1 ops=30000 workers=1 rate=
+  [java] <- ramp:1 wall=2.04s appcpu=0.83s pgcpu=1.15s rss=119MiB
+  [java] -> ramp:4 ops=30000 workers=4 rate=
+  [java] <- ramp:4 wall=0.74s appcpu=0.76s pgcpu=1.26s rss=120MiB
+  [java] -> ramp:8 ops=30000 workers=8 rate=
+  [java] <- ramp:8 wall=0.54s appcpu=1.04s pgcpu=1.76s rss=121MiB
+  [java] -> ramp:16 ops=30000 workers=16 rate=
+  [java] <- ramp:16 wall=0.45s appcpu=1.29s pgcpu=2.24s rss=122MiB
+  [java] -> ramp:32 ops=30000 workers=32 rate=
+  [java] <- ramp:32 wall=0.44s appcpu=1.32s pgcpu=2.43s rss=123MiB
+  [java] -> ramp:64 ops=30000 workers=64 rate=
+  [java] <- ramp:64 wall=0.44s appcpu=1.33s pgcpu=2.57s rss=127MiB
+  [java] -> open:10000 ops=80000 workers=16 rate=10000
+  [java] <- open:10000 wall=8.03s appcpu=2.29s pgcpu=3.86s rss=122MiB
+  [java] -> open:25000 ops=50000 workers=16 rate=25000
+  [java] <- open:25000 wall=2.03s appcpu=1.39s pgcpu=2.24s rss=123MiB
+  [java] -> open:40000 ops=80000 workers=16 rate=40000
+  [java] <- open:40000 wall=2.03s appcpu=2.41s pgcpu=3.76s rss=123MiB
+  [java] -> open:55000 ops=110000 workers=16 rate=55000
+  [java] <- open:55000 wall=2.04s appcpu=4.11s pgcpu=5.70s rss=123MiB
+  [java] -> open:70000 ops=140000 workers=16 rate=70000
+  [java] <- open:70000 wall=2.08s appcpu=6.46s pgcpu=10.11s rss=123MiB
+  [java] -> open:90000 ops=180000 workers=16 rate=90000
+  [java] <- open:90000 wall=2.32s appcpu=8.07s pgcpu=13.22s rss=125MiB
+[ok] ref_1000000_p4_java in 38s
+[approval] scale=1000000 java=[(10000, True), (25000, True), (40000, True), (55000, True), (70000, False), (90000, False)] go=[(10000, True), (25000, True), (40000, True), (55000, False), (70000, False), (90000, False)] common=40000
+[run] confirm_1000000_1_java: /Users/carlos/dev/GovsJavaBenchClaude/toolchain/jdk/Contents/Home/bin/java -cp /Users/carlos/dev/GovsJavaBenchClaude/toolchain/bench-java:/Users/carlos/dev/GovsJavaBenchClaude/toolchain/lib/postgresql-42.7.15.jar Bench --dsn jdbc:postgresql://127.0.0.1:54329/bench?user=bench&currentSchema=workload&prepareThreshold=1 --sqldir /Users/carlos/dev/GovsJavaBenchClaude/sql --scale 1000000 --mode confirm --rate 40000 --out /Users/carlos/dev/GovsJavaBenchClaude/results/confirm_1000000_1_java.app.json
+  [java] -> warm:import ops=20000 workers= rate=
+  [java] <- warm:import wall=0.11s appcpu=0.09s pgcpu=0.08s rss=83MiB
+  [java] -> warm:profile ops=4000 workers=4 rate=
+  [java] <- warm:profile wall=0.12s appcpu=0.31s pgcpu=0.15s rss=90MiB
+  [java] -> warm:portfolio ops=1200 workers=4 rate=
+  [java] <- warm:portfolio wall=0.10s appcpu=0.10s pgcpu=0.06s rss=98MiB
+  [java] -> warm:report ops=80 workers=4 rate=
+  [java] <- warm:report wall=0.04s appcpu=0.02s pgcpu=0.02s rss=102MiB
+  [java] -> warm:issue ops=600 workers=4 rate=
+  [java] <- warm:issue wall=0.06s appcpu=0.05s pgcpu=0.04s rss=103MiB
+  [java] -> warm:settle ops=600 workers=4 rate=
+  [java] <- warm:settle wall=0.05s appcpu=0.02s pgcpu=0.04s rss=104MiB
+  [java] -> warm:transfer ops=600 workers=4 rate=
+  [java] <- warm:transfer wall=0.06s appcpu=0.05s pgcpu=0.06s rss=104MiB
+  [java] -> warm:mixed ops=3000 workers=4 rate=
+  [java] <- warm:mixed wall=0.10s appcpu=0.09s pgcpu=0.12s rss=109MiB
+  [java] -> import ops=1000000 workers= rate=
+  [java] <- import wall=5.81s appcpu=0.52s pgcpu=5.02s rss=124MiB
+  [java] -> iso:profile ops=10000 workers=16 rate=10000
+  [java] <- iso:profile wall=1.03s appcpu=0.53s pgcpu=0.37s rss=122MiB
+  [java] -> iso:portfolio ops=10000 workers=16 rate=10000
+  [java] <- iso:portfolio wall=1.03s appcpu=0.39s pgcpu=0.67s rss=122MiB
+  [java] -> iso:report ops=10000 workers=16 rate=10000
+  [java] <- iso:report wall=1.03s appcpu=0.40s pgcpu=2.94s rss=122MiB
+  [java] -> iso:issue ops=10000 workers=16 rate=10000
+  [java] <- iso:issue wall=1.03s appcpu=0.29s pgcpu=0.57s rss=122MiB
+  [java] -> iso:settle ops=10000 workers=16 rate=10000
+  [java] <- iso:settle wall=1.03s appcpu=0.27s pgcpu=0.56s rss=122MiB
+  [java] -> iso:transfer ops=10000 workers=16 rate=10000
+  [java] <- iso:transfer wall=1.03s appcpu=0.29s pgcpu=1.05s rss=122MiB
+  [java] -> iso:mixed ops=50000 workers=16 rate=10000
+  [java] <- iso:mixed wall=5.03s appcpu=1.41s pgcpu=2.31s rss=118MiB
+  [java] -> confirm:40000 ops=1200000 workers=16 rate=40000
+  [java] <- confirm:40000 wall=30.03s appcpu=35.70s pgcpu=55.51s rss=123MiB
+[ok] confirm_1000000_1_java in 51s
+[run] confirm_1000000_2_go: /Users/carlos/dev/GovsJavaBenchClaude/toolchain/bench-go --dsn postgres://bench@127.0.0.1:54329/bench?search_path=workload --sqldir /Users/carlos/dev/GovsJavaBenchClaude/sql --scale 1000000 --mode confirm --rate 40000 --out /Users/carlos/dev/GovsJavaBenchClaude/results/confirm_1000000_2_go.app.json
+  [go] -> warm:import ops=20000 workers= rate=
+  [go] <- warm:import wall=0.11s appcpu=0.03s pgcpu=0.08s rss=17MiB
+  [go] -> warm:profile ops=4000 workers=4 rate=
+  [go] <- warm:profile wall=0.11s appcpu=0.17s pgcpu=0.14s rss=19MiB
+  [go] -> warm:portfolio ops=1200 workers=4 rate=
+  [go] <- warm:portfolio wall=0.06s appcpu=0.06s pgcpu=0.05s rss=20MiB
+  [go] -> warm:report ops=80 workers=4 rate=
+  [go] <- warm:report wall=0.03s appcpu=0.00s pgcpu=0.02s rss=20MiB
+  [go] -> warm:issue ops=600 workers=4 rate=
+  [go] <- warm:issue wall=0.06s appcpu=0.02s pgcpu=0.04s rss=20MiB
+  [go] -> warm:settle ops=600 workers=4 rate=
+  [go] <- warm:settle wall=0.06s appcpu=0.02s pgcpu=0.04s rss=20MiB
+  [go] -> warm:transfer ops=600 workers=4 rate=
+  [go] <- warm:transfer wall=0.07s appcpu=0.02s pgcpu=0.06s rss=20MiB
+  [go] -> warm:mixed ops=3000 workers=4 rate=
+  [go] <- warm:mixed wall=0.13s appcpu=0.10s pgcpu=0.12s rss=20MiB
+  [go] -> import ops=1000000 workers= rate=
+  [go] <- import wall=7.19s appcpu=1.38s pgcpu=5.08s rss=21MiB
+  [go] -> iso:profile ops=10000 workers=16 rate=10000
+  [go] <- iso:profile wall=1.03s appcpu=0.44s pgcpu=0.36s rss=21MiB
+  [go] -> iso:portfolio ops=10000 workers=16 rate=10000
+  [go] <- iso:portfolio wall=1.03s appcpu=0.48s pgcpu=0.68s rss=23MiB
+  [go] -> iso:report ops=10000 workers=16 rate=10000
+  [go] <- iso:report wall=1.03s appcpu=0.51s pgcpu=2.95s rss=23MiB
+  [go] -> iso:issue ops=10000 workers=16 rate=10000
+  [go] <- iso:issue wall=1.04s appcpu=0.38s pgcpu=0.54s rss=23MiB
+  [go] -> iso:settle ops=10000 workers=16 rate=10000
+  [go] <- iso:settle wall=1.04s appcpu=0.38s pgcpu=0.56s rss=23MiB
+  [go] -> iso:transfer ops=10000 workers=16 rate=10000
+  [go] <- iso:transfer wall=1.04s appcpu=0.42s pgcpu=1.04s rss=23MiB
+  [go] -> iso:mixed ops=50000 workers=16 rate=10000
+  [go] <- iso:mixed wall=5.04s appcpu=1.94s pgcpu=2.26s rss=23MiB
+  [go] -> confirm:40000 ops=1200000 workers=16 rate=40000
+  [go] <- confirm:40000 wall=30.03s appcpu=43.30s pgcpu=58.14s rss=45MiB
+[ok] confirm_1000000_2_go in 53s
+[run] confirm_1000000_3_go: /Users/carlos/dev/GovsJavaBenchClaude/toolchain/bench-go --dsn postgres://bench@127.0.0.1:54329/bench?search_path=workload --sqldir /Users/carlos/dev/GovsJavaBenchClaude/sql --scale 1000000 --mode confirm --rate 40000 --out /Users/carlos/dev/GovsJavaBenchClaude/results/confirm_1000000_3_go.app.json
+  [go] -> warm:import ops=20000 workers= rate=
+  [go] <- warm:import wall=0.11s appcpu=0.03s pgcpu=0.08s rss=17MiB
+  [go] -> warm:profile ops=4000 workers=4 rate=
+  [go] <- warm:profile wall=0.11s appcpu=0.15s pgcpu=0.13s rss=18MiB
+  [go] -> warm:portfolio ops=1200 workers=4 rate=
+  [go] <- warm:portfolio wall=0.06s appcpu=0.05s pgcpu=0.05s rss=19MiB
+  [go] -> warm:report ops=80 workers=4 rate=
+  [go] <- warm:report wall=0.04s appcpu=0.00s pgcpu=0.02s rss=19MiB
+  [go] -> warm:issue ops=600 workers=4 rate=
+  [go] <- warm:issue wall=0.07s appcpu=0.02s pgcpu=0.04s rss=19MiB
+  [go] -> warm:settle ops=600 workers=4 rate=
+  [go] <- warm:settle wall=0.06s appcpu=0.02s pgcpu=0.04s rss=19MiB
+  [go] -> warm:transfer ops=600 workers=4 rate=
+  [go] <- warm:transfer wall=0.07s appcpu=0.02s pgcpu=0.06s rss=19MiB
+  [go] -> warm:mixed ops=3000 workers=4 rate=
+  [go] <- warm:mixed wall=0.12s appcpu=0.10s pgcpu=0.12s rss=19MiB
+  [go] -> import ops=1000000 workers= rate=
+  [go] <- import wall=6.70s appcpu=1.36s pgcpu=5.12s rss=21MiB
+  [go] -> iso:profile ops=10000 workers=16 rate=10000
+  [go] <- iso:profile wall=1.03s appcpu=0.46s pgcpu=0.37s rss=22MiB
+  [go] -> iso:portfolio ops=10000 workers=16 rate=10000
+  [go] <- iso:portfolio wall=1.03s appcpu=0.46s pgcpu=0.65s rss=22MiB
+  [go] -> iso:report ops=10000 workers=16 rate=10000
+  [go] <- iso:report wall=1.03s appcpu=0.61s pgcpu=3.34s rss=22MiB
+  [go] -> iso:issue ops=10000 workers=16 rate=10000
+  [go] <- iso:issue wall=1.02s appcpu=0.45s pgcpu=0.69s rss=22MiB
+  [go] -> iso:settle ops=10000 workers=16 rate=10000
+  [go] <- iso:settle wall=1.02s appcpu=0.38s pgcpu=0.56s rss=22MiB
+  [go] -> iso:transfer ops=10000 workers=16 rate=10000
+  [go] <- iso:transfer wall=1.03s appcpu=0.40s pgcpu=1.01s rss=22MiB
+  [go] -> iso:mixed ops=50000 workers=16 rate=10000
+  [go] <- iso:mixed wall=5.04s appcpu=1.93s pgcpu=2.21s rss=22MiB
+  [go] -> confirm:40000 ops=1200000 workers=16 rate=40000
+  [go] <- confirm:40000 wall=30.03s appcpu=42.89s pgcpu=57.05s rss=44MiB
+[ok] confirm_1000000_3_go in 52s
+[run] confirm_1000000_4_java: /Users/carlos/dev/GovsJavaBenchClaude/toolchain/jdk/Contents/Home/bin/java -cp /Users/carlos/dev/GovsJavaBenchClaude/toolchain/bench-java:/Users/carlos/dev/GovsJavaBenchClaude/toolchain/lib/postgresql-42.7.15.jar Bench --dsn jdbc:postgresql://127.0.0.1:54329/bench?user=bench&currentSchema=workload&prepareThreshold=1 --sqldir /Users/carlos/dev/GovsJavaBenchClaude/sql --scale 1000000 --mode confirm --rate 40000 --out /Users/carlos/dev/GovsJavaBenchClaude/results/confirm_1000000_4_java.app.json
+  [java] -> warm:import ops=20000 workers= rate=
+  [java] <- warm:import wall=0.12s appcpu=0.11s pgcpu=0.08s rss=87MiB
+  [java] -> warm:profile ops=4000 workers=4 rate=
+  [java] <- warm:profile wall=0.12s appcpu=0.30s pgcpu=0.15s rss=95MiB
+  [java] -> warm:portfolio ops=1200 workers=4 rate=
+  [java] <- warm:portfolio wall=0.07s appcpu=0.08s pgcpu=0.06s rss=100MiB
+  [java] -> warm:report ops=80 workers=4 rate=
+  [java] <- warm:report wall=0.04s appcpu=0.01s pgcpu=0.02s rss=103MiB
+  [java] -> warm:issue ops=600 workers=4 rate=
+  [java] <- warm:issue wall=0.07s appcpu=0.06s pgcpu=0.04s rss=104MiB
+  [java] -> warm:settle ops=600 workers=4 rate=
+  [java] <- warm:settle wall=0.06s appcpu=0.02s pgcpu=0.04s rss=104MiB
+  [java] -> warm:transfer ops=600 workers=4 rate=
+  [java] <- warm:transfer wall=0.08s appcpu=0.04s pgcpu=0.06s rss=105MiB
+  [java] -> warm:mixed ops=3000 workers=4 rate=
+  [java] <- warm:mixed wall=0.12s appcpu=0.10s pgcpu=0.12s rss=107MiB
+  [java] -> import ops=1000000 workers= rate=
+  [java] <- import wall=6.64s appcpu=0.54s pgcpu=5.00s rss=119MiB
+  [java] -> iso:profile ops=10000 workers=16 rate=10000
+  [java] <- iso:profile wall=1.03s appcpu=0.52s pgcpu=0.37s rss=118MiB
+  [java] -> iso:portfolio ops=10000 workers=16 rate=10000
+  [java] <- iso:portfolio wall=1.03s appcpu=0.39s pgcpu=0.66s rss=118MiB
+  [java] -> iso:report ops=10000 workers=16 rate=10000
+  [java] <- iso:report wall=1.03s appcpu=0.37s pgcpu=2.89s rss=118MiB
+  [java] -> iso:issue ops=10000 workers=16 rate=10000
+  [java] <- iso:issue wall=1.03s appcpu=0.28s pgcpu=0.54s rss=118MiB
+  [java] -> iso:settle ops=10000 workers=16 rate=10000
+  [java] <- iso:settle wall=1.03s appcpu=0.27s pgcpu=0.56s rss=118MiB
+  [java] -> iso:transfer ops=10000 workers=16 rate=10000
+  [java] <- iso:transfer wall=1.03s appcpu=0.29s pgcpu=1.08s rss=118MiB
+  [java] -> iso:mixed ops=50000 workers=16 rate=10000
+  [java] <- iso:mixed wall=5.04s appcpu=1.49s pgcpu=2.43s rss=114MiB
+  [java] -> confirm:40000 ops=1200000 workers=16 rate=40000
+  [java] <- confirm:40000 wall=30.03s appcpu=35.93s pgcpu=56.00s rss=122MiB
+[ok] confirm_1000000_4_java in 52s
+[done]
